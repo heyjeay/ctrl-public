@@ -3,6 +3,7 @@
 // short points underneath.
 defineProps({
   id: { type: String, required: true },
+  eyebrow: { type: String, default: '' }, // small label above the headline, e.g. "Step 1"
   title: { type: String, required: true }, // "\n" breaks the line
   text: { type: String, required: true },
   points: { type: Array, required: true }, // [{ title, text }]
@@ -12,6 +13,7 @@ defineProps({
 
 <template>
   <section :id="id" class="wrap feature" :aria-labelledby="`${id}-title`">
+    <p v-if="eyebrow" v-rise class="label mb-4 text-sky-light">{{ eyebrow }}</p>
     <h2 :id="`${id}-title`" v-rise class="headline">{{ title }}</h2>
     <p v-rise class="intro">{{ text }}</p>
     <div class="pair" :class="{ flip }">

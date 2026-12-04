@@ -1,165 +1,277 @@
 <script setup>
+import DitherArt from '@/components/DitherArt.vue';
+import DitherSky from '@/components/DitherSky.vue';
 import DownloadButton from '@/components/DownloadButton.vue';
-import PageHero from '@/components/PageHero.vue';
+import FaqItem from '@/components/FaqItem.vue';
+import FeatureSection from '@/components/FeatureSection.vue';
+import FirewallPrompt from '@/components/mock/FirewallPrompt.vue';
+import PairScreen from '@/components/mock/PairScreen.vue';
+import PhoneFrame from '@/components/mock/PhoneFrame.vue';
+import QrPattern from '@/components/mock/QrPattern.vue';
+import SetupWindow from '@/components/mock/SetupWindow.vue';
+import SmartScreen from '@/components/mock/SmartScreen.vue';
 import PhoneAppButtons from '@/components/PhoneAppButtons.vue';
 import ReleaseMeta from '@/components/ReleaseMeta.vue';
+import VersionPill from '@/components/VersionPill.vue';
 import { useLatestRelease } from '@/composables/useLatestRelease';
 import { site } from '@/config/site';
 
 const { release } = useLatestRelease();
 const pairingPage = `http://localhost:${site.agentPort}/pair`;
-const trayMenu = [
-  { item: 'Pair a phone…', text: 'shows the pairing page again (clicking the icon does the same).' },
-  { item: 'Start when I sign in', text: 'starts CTRL with Windows. Turn it off and CTRL only runs when you start it.' },
-  { item: 'Open log', text: 'shows what CTRL has been doing, handy when something doesn’t work.' },
-  { item: 'Quit CTRL', text: 'stops CTRL until you start it again from the Start menu.' },
+
+// The headline rises word by word, like the home page's
+const headline = 'Install. Scan. Done.'.split(' ').map((word, i) => ({ word, delay: `${120 + i * 90}ms` }));
+
+const afterSetup = [
+  {
+    title: 'The tray icon',
+    text: 'Click it for the pairing page. Right-click for Pair a phone, Start when I sign in, Open log and Quit.',
+  },
+  {
+    title: 'The pairing page',
+    text: `Also at ${pairingPage}, on the PC itself. It only works there, so nobody else on your network sees your code.`,
+  },
+  { title: 'Updating', text: 'Download the latest CTRL-Setup and run it. Your phones stay paired.' },
+  {
+    title: 'Uninstalling',
+    text: 'Settings › Apps › Installed apps › CTRL › Uninstall. Everything CTRL added goes with it.',
+  },
 ];
 </script>
 
 <template>
   <div>
-    <PageHero
-      title="Set up CTRL."
-      lead="You need a Windows 10 or 11 PC and a phone on the same network: an iPhone or iPad for now, with Android on the way. It takes about a minute."
-    />
-
-    <div class="wrap max-w-[900px]">
-      <ol class="space-y-3">
-        <li v-rise class="card step">
-          <span class="num">01</span>
-          <div>
-            <h2 class="h2">Download CTRL for Windows</h2>
-            <p class="copy mt-2">A small app that lets your phone control the PC. It’s free.</p>
-            <div class="mt-5">
-              <DownloadButton tone="blue" />
-              <ReleaseMeta class="mt-3 text-ink-3" />
-            </div>
-          </div>
-        </li>
-
-        <li v-rise class="card step">
-          <span class="num">02</span>
-          <div class="prose-ctrl">
-            <h2 class="h2">Run CTRL-Setup</h2>
-            <p>
-              Open the file you downloaded. CTRL is new and isn’t code-signed yet, so Windows may show
-              <strong>Windows protected your PC</strong>. Choose <strong>More info</strong>, then
-              <strong>Run anyway</strong>.
-            </p>
-            <p>
-              Click <strong>Install</strong>. CTRL installs for your Windows account only, so it doesn’t ask for admin
-              rights. Leave <strong>Start CTRL when I sign in to Windows</strong> on, so your phone can reach the PC
-              whenever it’s on.
-            </p>
-          </div>
-        </li>
-
-        <li v-rise class="card step">
-          <span class="num">03</span>
-          <div class="prose-ctrl">
-            <h2 class="h2">Let it on your network</h2>
-            <p>
-              The first time CTRL starts, Windows Firewall asks whether <strong>Node.js JavaScript Runtime</strong> may
-              use the network. That’s the engine CTRL runs on. Allow it on <strong>private networks</strong>.
-            </p>
-            <p>
-              Your home network should be set to private: open <strong>Settings › Network &amp; internet</strong>,
-              choose your Wi-Fi or Ethernet connection and pick <strong>Private network</strong>.
-            </p>
-          </div>
-        </li>
-
-        <li v-rise class="card step">
-          <span class="num">04</span>
-          <div class="prose-ctrl">
-            <h2 class="h2">Pair your phone</h2>
-            <p>
-              Your browser opens the pairing page with a QR code. Open CTRL on your phone, tap
-              <strong>Scan QR Code</strong> and point the camera at the code. That’s it: your phone remembers the PC.
-            </p>
-            <p>No camera handy? Tap <strong>Enter Address and PIN</strong> and type in what the pairing page shows.</p>
-            <div class="not-prose pt-2"><PhoneAppButtons tone="outline" /></div>
-          </div>
-        </li>
-      </ol>
-
-      <section class="prose-ctrl mt-16" aria-labelledby="after-title">
-        <h2 id="after-title">After setup</h2>
-        <p>
-          CTRL lives in the notification area next to the clock (you may need to click the <strong>^</strong> arrow to
-          see its icon). Right-click the icon for these options:
+    <!-- Hero, like the home page's -->
+    <section class="hero">
+      <div class="sky" aria-hidden="true"><DitherSky :start="0.55" :end="0.97" /></div>
+      <div class="wrap hero-copy">
+        <div class="enter" style="--d: 60ms"><VersionPill /></div>
+        <h1 class="display hero-title mx-auto mt-6" aria-label="Set up CTRL: install, scan, done">
+          <template v-for="(item, i) in headline" :key="i">
+            <span class="mask" aria-hidden="true"><span class="word" :style="{ '--d': item.delay }">{{ item.word }}</span></span>{{ i < headline.length - 1 ? ' ' : '' }}
+          </template>
+        </h1>
+        <p class="lead enter mx-auto mt-6 max-w-[560px] text-white/95" style="--d: 420ms">
+          Four steps, about a minute, and your phone is running your PC.
         </p>
-        <ul>
-          <li v-for="entry in trayMenu" :key="entry.item">
-            <strong>{{ entry.item }}</strong> {{ entry.text }}
-          </li>
-        </ul>
-        <p>
-          The pairing page is also at <code>{{ pairingPage }}</code>, on the PC itself. It only works there, so nobody
-          else on your network can see your code.
+        <div class="enter mt-9 flex flex-wrap justify-center gap-3" style="--d: 520ms">
+          <DownloadButton tone="white" />
+          <PhoneAppButtons tone="sky" />
+        </div>
+        <ReleaseMeta class="enter mt-5 text-white/90" style="--d: 520ms" />
+      </div>
+    </section>
+
+    <FeatureSection
+      id="download"
+      eyebrow="Step 1"
+      :title="'Download\nCTRL for Windows.'"
+      text="A small app for your PC that your phone talks to. It's free, and there's no account to make."
+      :points="[
+        { title: 'Windows 10 and 11', text: 'Any PC on your home network will do, desktop or laptop.' },
+        { title: 'No admin rights', text: 'It installs for your Windows account only.' },
+        { title: 'Check the file', text: 'Compare its SHA-256 with the release page, if you like (see below).' },
+      ]"
+    >
+      <template #demo>
+        <div class="download-card">
+          <p class="label">CTRL for Windows</p>
+          <p class="mt-3 font-display text-[44px] leading-none font-semibold tracking-[-0.03em]">CTRL-Setup.exe</p>
+          <ReleaseMeta class="mt-3 text-ink-3" />
+          <DownloadButton tone="blue" class="mt-7" />
+        </div>
+      </template>
+      <template #art><DitherArt shape="download" /></template>
+    </FeatureSection>
+
+    <FeatureSection
+      id="install"
+      eyebrow="Step 2"
+      flip
+      :title="'Run it.\nClick Install.'"
+      text="CTRL is new and isn't code-signed yet, so Windows may warn you first. Choose More info, then Run anyway, and the setup opens."
+      :points="[
+        { title: 'Run anyway', text: 'SmartScreen shows this for new apps without a signature. It’s expected.' },
+        { title: 'Starts with Windows', text: 'Leave the box ticked so your phone can always reach the PC.' },
+        { title: 'Lives in the tray', text: 'After install, CTRL waits next to the clock and opens the pairing page.' },
+      ]"
+    >
+      <template #demo>
+        <div class="stack">
+          <div class="stack-back"><SmartScreen /></div>
+          <div class="stack-front"><SetupWindow /></div>
+        </div>
+      </template>
+      <template #art><DitherArt shape="monitor" /></template>
+    </FeatureSection>
+
+    <FeatureSection
+      id="network"
+      eyebrow="Step 3"
+      :title="'Let it on\nyour network.'"
+      text="The first time CTRL starts, Windows Firewall asks about Node.js JavaScript Runtime. That's the engine CTRL runs on. Tick Private networks and allow it."
+      :points="[
+        { title: 'Private, not public', text: 'Your home network should be Private: Settings › Network & internet.' },
+        { title: 'Closed it by mistake?', text: 'Windows Security › Firewall › Allow an app, then tick Private for Node.js.' },
+        { title: 'Stays at home', text: 'CTRL only talks to your phone. It never connects to the internet.' },
+      ]"
+    >
+      <template #demo><FirewallPrompt /></template>
+      <template #art><DitherArt shape="shield" /></template>
+    </FeatureSection>
+
+    <FeatureSection
+      id="pair"
+      eyebrow="Step 4"
+      flip
+      :title="'Scan the code.\nYou’re in.'"
+      text="Your browser opens the pairing page with a QR code. Open CTRL on your phone, tap Scan QR Code and point the camera at it."
+      :points="[
+        { title: 'No camera?', text: 'Tap Enter Address and PIN and type in what the pairing page shows.' },
+        { title: 'Same network', text: 'Your phone and PC need to be on the same Wi-Fi or network.' },
+        { title: 'Only once', text: 'Your phone remembers the PC, so next time it just connects.' },
+      ]"
+    >
+      <template #demo>
+        <div class="pair-scene">
+          <div class="pair-qr"><QrPattern /></div>
+          <PhoneFrame :status="''" :tabs="false" label="The CTRL app's pairing screen, with Scan QR Code and Enter Address and PIN">
+            <PairScreen />
+          </PhoneFrame>
+        </div>
+      </template>
+      <template #art><DitherArt shape="phone" /></template>
+    </FeatureSection>
+
+    <!-- After setup -->
+    <section class="wrap pt-[clamp(6rem,12vw,10rem)]" aria-labelledby="after-title">
+      <h2 id="after-title" v-rise class="headline">After setup.</h2>
+      <div class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div v-for="item in afterSetup" :key="item.title" v-rise class="card p-6">
+          <h3 class="h3">{{ item.title }}</h3>
+          <p class="copy mt-2 break-words">{{ item.text }}</p>
+        </div>
+        <div v-rise class="card p-6 sm:col-span-2 lg:col-span-2">
+          <h3 class="h3">Check the download</h3>
+          <p class="copy mt-2">
+            Run this in PowerShell in your Downloads folder and compare the result with the SHA-256 on the
+            <a :href="site.releasesUrl" class="text-ink underline decoration-white/30 underline-offset-4 hover:decoration-white">release page</a>.
+          </p>
+          <pre class="code-block mt-4"><code>Get-FileHash .\CTRL-Setup.exe</code></pre>
+          <p v-if="release.sha256" class="fine mt-3 break-all text-ink-3">v{{ release.version }}: {{ release.sha256 }}</p>
+        </div>
+        <div v-rise class="card p-6">
+          <h3 class="h3">Run from source</h3>
+          <p class="copy mt-2">
+            Developers can run the Windows part straight from the code. See the
+            <a :href="site.repoUrl" class="text-ink underline decoration-white/30 underline-offset-4 hover:decoration-white">README on GitHub</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help, like the home page's FAQ -->
+    <section class="wrap grid gap-10 pt-[clamp(6rem,12vw,10rem)] lg:grid-cols-[1fr_1.6fr]" aria-labelledby="stuck-title">
+      <div>
+        <h2 id="stuck-title" v-rise class="headline">Stuck?</h2>
+        <p class="copy mt-5">
+          <RouterLink to="/support" class="text-ink underline decoration-white/30 underline-offset-4 hover:decoration-white">Support</RouterLink>
+          has more answers<template v-if="site.credit.discordUrl">, or ask on
+            <a :href="site.credit.discordUrl" class="text-ink underline decoration-white/30 underline-offset-4 hover:decoration-white" rel="noopener">Discord</a></template>.
         </p>
-
-        <h3>Updating</h3>
-        <p>Download the latest CTRL-Setup and run it. Your phones stay paired.</p>
-
-        <h3>Uninstalling</h3>
-        <p>
-          Open <strong>Settings › Apps › Installed apps</strong>, find <strong>CTRL</strong> and choose
-          <strong>Uninstall</strong>. That removes everything CTRL added.
-        </p>
-
-        <h3>Checking the download</h3>
-        <p>
-          To be sure your copy is the one published here, run this in PowerShell in your Downloads folder and compare
-          the result with the SHA-256 on the <a :href="site.releasesUrl">release page</a>.
-        </p>
-        <pre class="code-block"><code>Get-FileHash .\CTRL-Setup.exe</code></pre>
-        <p v-if="release.sha256" class="fine break-all">v{{ release.version }}: {{ release.sha256 }}</p>
-
-        <h3>Running from source</h3>
-        <p>
-          Developers can run the Windows part straight from the code instead. See the
-          <a :href="site.repoUrl">README on GitHub</a>.
-        </p>
-
-        <p class="pt-6">Something not working? <RouterLink to="/support">Get help</RouterLink>.</p>
-      </section>
-    </div>
+      </div>
+      <div>
+        <FaqItem q="My phone can't find my PC">
+          Check that CTRL is running (its icon is next to the clock), that both are on the same network, and that the
+          network is set to Private. Guest Wi-Fi and some VPNs keep devices apart.
+        </FaqItem>
+        <FaqItem q="I closed the firewall prompt">
+          Open Windows Security › Firewall &amp; network protection › Allow an app through firewall, choose Change
+          settings and tick Private next to Node.js JavaScript Runtime.
+        </FaqItem>
+        <FaqItem q="Where's the QR code again?">
+          Click the CTRL icon next to the clock (it may be behind the ^ arrow), or open {{ pairingPage }} on the PC.
+        </FaqItem>
+      </div>
+    </section>
   </div>
 </template>
 
 <style scoped>
-.step {
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 136px 0 clamp(150px, 18vw, 240px);
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-sky);
+}
+
+.hero-copy {
+  color: #fff;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: clamp(3.2rem, 9.5vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.download-card {
+  width: min(100%, 460px);
+  padding: 2rem;
+  border-radius: 18px;
+  background: var(--color-surface-2);
+  box-shadow: 0 0 0 1px var(--color-hair);
+}
+
+/* SmartScreen first, then the setup window: staggered so both stay readable */
+.stack {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1.25rem;
-  padding: 1.75rem;
+  gap: 1rem;
+  width: min(100%, 560px);
 }
 
-@media (min-width: 640px) {
-  .step {
-    gap: 2rem;
-    padding: 2.25rem 2.5rem;
+.stack-back {
+  justify-self: start;
+  width: 84%;
+}
+
+.stack-front {
+  justify-self: end;
+  width: 90%;
+}
+
+/* The pairing page's code next to the phone scanning it */
+.pair-scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+}
+
+.pair-qr {
+  flex: none;
+  width: clamp(110px, 22vw, 190px);
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.8);
+}
+
+.pair-qr :deep(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 520px) {
+  .pair-scene :deep(figure.ph) {
+    zoom: 0.62;
   }
-}
-
-.num {
-  font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 1.9;
-  color: var(--color-sky);
-}
-
-.h2 {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 640;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--color-ink);
-}
-
-.prose-ctrl > .h2 {
-  margin-top: 0;
 }
 </style>

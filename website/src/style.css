@@ -19,6 +19,7 @@
   --color-sky: #4659ff;
   --color-blue: color-mix(in srgb, var(--color-sky) 92%, black);
   --color-blue-hover: color-mix(in srgb, var(--color-sky) 80%, black);
+  --color-sky-light: color-mix(in srgb, var(--color-sky) 55%, white); /* accent text on the dark page */
   --color-ok: #7ee0a1;
 }
 
