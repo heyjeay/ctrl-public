@@ -1,9 +1,9 @@
 <script setup>
-import UiIcon from '@/components/UiIcon.vue';
-import { site } from '@/config/site';
+import DownloadButton from '@/components/DownloadButton.vue';
 
-// A wordmark rather than the app icon: the icon has "CTRL" written inside it, which blurs at this size.
+// The floating bar at the top of every page.
 const links = [
+  { to: { path: '/', hash: '#trackpad' }, label: 'Features', wideOnly: true, plain: true },
   { to: '/setup', label: 'Setup' },
   { to: '/support', label: 'Support' },
   { to: '/privacy', label: 'Privacy', wideOnly: true },
@@ -11,27 +11,98 @@ const links = [
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-line bg-ink/70 backdrop-blur-xl">
-    <div class="container-site flex h-16 items-center justify-between gap-4">
-      <RouterLink to="/" class="font-display text-[23px] leading-none font-extrabold tracking-[-0.01em]">CTRL</RouterLink>
-      <nav aria-label="Main" class="flex items-center gap-1 text-[14px]">
+  <header class="nav-wrap">
+    <div class="bar">
+      <RouterLink to="/" class="brand">CTRL</RouterLink>
+      <nav aria-label="Main" class="links">
         <RouterLink
           v-for="link in links"
-          :key="link.to"
+          :key="link.label"
           :to="link.to"
-          class="rounded-full px-3 py-1.5 text-fg-muted transition-colors hover:text-fg aria-[current=page]:bg-white/8 aria-[current=page]:text-fg"
-          :class="{ 'hidden sm:block': link.wideOnly }"
+          :class="{ wide: link.wideOnly }"
+          :exact-active-class="link.plain ? '' : 'current'"
+          active-class=""
         >
           {{ link.label }}
         </RouterLink>
-        <a
-          :href="site.repoUrl"
-          class="ml-1 rounded-full p-2 text-fg-muted transition-colors hover:text-fg"
-          aria-label="CTRL on GitHub"
-        >
-          <UiIcon name="github" :size="18" />
-        </a>
       </nav>
+      <DownloadButton tone="white" size="sm" label="Download" class="ml-1.5" />
     </div>
   </header>
 </template>
+
+<style scoped>
+.nav-wrap {
+  position: fixed;
+  top: 12px;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding-inline: 12px;
+  pointer-events: none;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 860px;
+  height: 52px;
+  padding: 0 8px 0 18px;
+  border-radius: 26px;
+  background: rgb(18 18 20 / 0.82);
+  box-shadow:
+    0 0 0 0.5px rgb(237 237 239 / 0.09),
+    0 8px 24px -8px rgb(0 0 0 / 0.6);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  pointer-events: auto;
+}
+
+.brand {
+  margin-right: auto;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.links {
+  display: flex;
+  gap: 2px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+  transition: color 150ms ease;
+}
+
+.links a:hover,
+.links a.current {
+  color: var(--color-ink);
+}
+
+.links a.current {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.links a.wide {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .links a.wide {
+    display: inline-flex;
+  }
+}
+</style>

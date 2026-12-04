@@ -6,7 +6,7 @@ import SiteHeader from '@/components/SiteHeader.vue';
 <template>
   <a
     href="#main"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-ink"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-20 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-bg"
   >
     Skip to content
   </a>

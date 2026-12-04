@@ -7,17 +7,16 @@ const shots = site.screenshots;
 </script>
 
 <template>
-  <section v-if="shots.length" class="mt-24 sm:mt-32" aria-labelledby="shots-title">
-    <div class="container-site">
-      <h2 id="shots-title" class="text-3xl font-semibold tracking-tight sm:text-4xl">A look at the app</h2>
-      <p class="mt-3 max-w-2xl text-fg-muted">The remote in your pocket, the way it looks on your phone.</p>
+  <section v-if="shots.length" class="pt-[clamp(6rem,12vw,10rem)]" aria-labelledby="shots-title">
+    <div class="wrap">
+      <h2 id="shots-title" v-rise class="headline">A look at the app.</h2>
     </div>
-    <div class="container-site strip mt-10">
-      <figure v-for="shot in shots" :key="shot.src" class="shot">
+    <div class="wrap strip mt-12">
+      <figure v-for="shot in shots" :key="shot.src" v-rise class="shot">
         <div class="frame">
           <img :src="base + shot.src" :alt="shot.alt" width="1179" height="2556" loading="lazy" decoding="async" />
         </div>
-        <figcaption>{{ shot.caption }}</figcaption>
+        <figcaption class="fine">{{ shot.caption }}</figcaption>
       </figure>
     </div>
   </section>
@@ -79,7 +78,6 @@ const shots = site.screenshots;
 figcaption {
   margin-top: 0.9rem;
   text-align: center;
-  font-size: 0.9rem;
-  color: var(--color-fg-muted);
+  color: var(--color-ink-2);
 }
 </style>

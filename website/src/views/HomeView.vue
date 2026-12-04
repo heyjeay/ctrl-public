@@ -1,170 +1,318 @@
 <script setup>
+import { computed } from 'vue';
+
+import DitherArt from '@/components/DitherArt.vue';
+import DitherSky from '@/components/DitherSky.vue';
 import DownloadButton from '@/components/DownloadButton.vue';
+import FaqItem from '@/components/FaqItem.vue';
+import FeatureSection from '@/components/FeatureSection.vue';
+import HeroScene from '@/components/HeroScene.vue';
+import KeyboardScreen from '@/components/mock/KeyboardScreen.vue';
+import PhoneFrame from '@/components/mock/PhoneFrame.vue';
+import QrPattern from '@/components/mock/QrPattern.vue';
+import RemoteScreen from '@/components/mock/RemoteScreen.vue';
+import ScreenScreen from '@/components/mock/ScreenScreen.vue';
+import TrackpadScreen from '@/components/mock/TrackpadScreen.vue';
 import PhoneAppButtons from '@/components/PhoneAppButtons.vue';
-import PhoneMockup from '@/components/PhoneMockup.vue';
 import ReleaseMeta from '@/components/ReleaseMeta.vue';
 import ScreenshotStrip from '@/components/ScreenshotStrip.vue';
+import StatNumber from '@/components/StatNumber.vue';
 import UiIcon from '@/components/UiIcon.vue';
+import VersionPill from '@/components/VersionPill.vue';
+import { useLatestRelease } from '@/composables/useLatestRelease';
+import { site } from '@/config/site';
 
-const logo = `${import.meta.env.BASE_URL}logo.png`;
+const { release } = useLatestRelease();
+const downloadSize = computed(() => String(release.value.sizeMb));
 
-const features = [
+const smallThings = [
   {
-    icon: 'trackpad',
-    title: 'Trackpad',
-    text: 'Move, click, drag and scroll with the gestures you already know, at the pointer speed you like.',
+    title: 'Starts with Windows',
+    text: 'CTRL waits in the tray, so your phone can reach your PC whenever it’s on. One click turns that off.',
   },
+  { title: 'Pair by PIN', text: 'No camera handy? Type the PC’s address and the six-digit PIN instead.' },
+  { title: 'Your wallpaper', text: 'Pick a built-in wallpaper or one of your photos, or keep the app plain.' },
+  { title: 'Haptics', text: 'Feel each click and key press. Turn it off in Settings if you’d rather not.' },
   {
-    icon: 'keyboard',
-    title: 'Keyboard',
-    text: 'Type into any app, with Esc, Tab, the arrow keys, function keys and shortcuts a tap away.',
+    title: 'Remote Desktop, too',
+    text: 'When Remote Desktop is on, one tap opens the PC in Microsoft’s Windows App for the full desktop.',
   },
-  {
-    icon: 'play',
-    title: 'Media and volume',
-    text: 'Play, pause and skip tracks, and set the volume. Change it on the PC and your phone follows.',
-  },
-  {
-    icon: 'monitor',
-    title: 'Screen',
-    text: "Watch your PC's screen live, pick a monitor, zoom in, and move the pointer right on the picture.",
-  },
-  {
-    icon: 'power',
-    title: 'Power',
-    text: 'Lock, sleep, restart or shut down the PC, or switch the display off and wake it again.',
-  },
-  {
-    icon: 'smartphone',
-    title: 'Made for your phone',
-    text: 'At home on iPhone and iPad, with the Liquid Glass look and layouts for both. Android is on the way.',
-  },
+  { title: 'Gone in one click', text: 'Uninstall from Settings › Apps and everything CTRL added goes with it.' },
 ];
 
-const steps = [
-  {
-    title: 'Install CTRL for Windows',
-    text: 'Download and run CTRL-Setup. It installs for your account in seconds, without admin rights.',
-  },
-  {
-    title: 'Scan the code',
-    text: 'Your browser shows a QR code. Open CTRL on your phone and scan it.',
-  },
-  {
-    title: 'You’re in control',
-    text: 'CTRL starts with Windows and waits in the tray, so your phone can reach your PC whenever it’s on.',
-  },
-];
-
-const privacy = [
-  {
-    icon: 'wifi',
-    title: 'Stays on your network',
-    text: 'Your phone talks straight to your PC over your own network. No cloud, no account, no sign-up.',
-  },
-  {
-    icon: 'key',
-    title: 'Only your phones',
-    text: 'Only a phone that scanned your PC’s code can connect, and it has to prove it every time.',
-  },
-  {
-    icon: 'shield',
-    title: 'Nothing collected',
-    text: 'No analytics, no tracking, no ads. What happens between your phone and your PC stays there.',
-  },
+const included = [
+  'Windows 10 and 11',
+  'Installs without admin rights',
+  'Starts with Windows, if you like',
+  'No account, nothing in the cloud',
+  'Uninstalls cleanly from Settings',
 ];
 </script>
 
 <template>
   <div>
-    <section class="container-site grid items-center gap-14 pt-14 pb-8 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pt-24">
-      <div>
-        <h1 class="max-w-xl text-[2.6rem] leading-[1.05] font-bold tracking-tight sm:text-6xl">
-          Control your Windows PC from your phone.
-        </h1>
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-fg-muted">
-          CTRL turns your phone into a trackpad, a keyboard and a remote for your PC, with media keys, volume, power
-          controls and a live view of the screen. All over your own Wi-Fi.
+    <!-- Hero -->
+    <section class="hero">
+      <div class="sky" aria-hidden="true"><DitherSky /></div>
+      <div class="wrap hero-copy">
+        <VersionPill />
+        <h1 class="display mx-auto mt-6 max-w-[15ch]">Control your Windows PC from your phone.</h1>
+        <p class="lead mx-auto mt-6 max-w-[640px] text-white/95">
+          A trackpad, a keyboard, media keys, volume, power and a live view of the screen, on the phone in your
+          hand. It all stays on your own Wi-Fi.
         </p>
-        <div class="mt-9 flex flex-wrap items-center gap-3">
-          <DownloadButton />
-          <PhoneAppButtons />
+        <div class="mt-9 flex flex-wrap justify-center gap-3">
+          <DownloadButton tone="white" />
+          <PhoneAppButtons tone="sky" />
         </div>
-        <ReleaseMeta class="mt-4" />
+        <p class="fine mt-5 text-white/90">
+          Free for Windows 10 and 11. No account.<br />
+          For iPhone and iPad, with Android on the way.
+        </p>
       </div>
-      <div class="flex justify-center lg:justify-end lg:pr-8">
-        <PhoneMockup />
+      <div class="wrap mt-14 sm:mt-16">
+        <HeroScene />
       </div>
     </section>
 
-    <section class="container-site mt-24 sm:mt-32" aria-labelledby="features-title">
-      <h2 id="features-title" class="text-3xl font-semibold tracking-tight sm:text-4xl">What CTRL does</h2>
-      <p class="mt-3 max-w-2xl text-fg-muted">Everything you’d get up from the couch for, on the phone in your hand.</p>
-      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <article v-for="feature in features" :key="feature.title" class="glass rounded-3xl p-6">
-          <span class="grid size-10 place-items-center rounded-xl bg-white/8 text-steel-200">
-            <UiIcon :name="feature.icon" :size="20" />
-          </span>
-          <h3 class="mt-5 text-lg font-semibold">{{ feature.title }}</h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-fg-muted">{{ feature.text }}</p>
-        </article>
+    <!-- Numbers -->
+    <section class="wrap" aria-label="CTRL in numbers">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-hair pt-12 md:grid-cols-4">
+        <StatNumber value="4" caption="Tabs: remote, trackpad, keyboard and screen" />
+        <StatNumber value="1" caption="QR code to scan, once" />
+        <StatNumber value="0" caption="Accounts, sign-ups or cloud servers" />
+        <StatNumber :value="downloadSize" unit="MB" caption="Download for Windows, Node.js included" />
+      </div>
+    </section>
+
+    <!-- Features -->
+    <FeatureSection
+      id="trackpad"
+      :title="'Your phone is\nthe trackpad.'"
+      text="Move, click, drag and scroll with the gestures you already know. The pointer follows your thumb, smoothly, from across the room."
+      :points="[
+        { title: 'Natural scrolling', text: 'Two fingers scroll the way your phone does, or the classic way round.' },
+        { title: 'Drag lock', text: 'Pick something up, let go of the glass, and keep dragging.' },
+        { title: 'Your speed', text: 'Set the pointer speed once and CTRL remembers it.' },
+      ]"
+    >
+      <template #demo>
+        <PhoneFrame tab="trackpad" title="Trackpad" label="The Trackpad tab: a large touch area with Left and Right buttons">
+          <TrackpadScreen />
+        </PhoneFrame>
+      </template>
+      <template #art><DitherArt shape="trackpad" /></template>
+    </FeatureSection>
+
+    <FeatureSection
+      id="keyboard"
+      flip
+      :title="'Type on your PC\nfrom the couch.'"
+      text="Your phone’s keyboard types straight into whatever is open on the PC, with the keys a phone doesn’t have one tap away."
+      :points="[
+        { title: 'Every key', text: 'Esc, Tab, Delete, the arrow keys and the function keys.' },
+        { title: 'Shortcuts', text: 'Tap Ctrl, Alt, Shift or Win, then a key: Ctrl, then C sends Ctrl+C.' },
+        { title: 'Straight in', text: 'Text goes to the window in front, the same as typing at the desk.' },
+      ]"
+    >
+      <template #demo>
+        <PhoneFrame tab="keyboard" title="Keyboard" label="The Keyboard tab: a text field, shortcut keys and the phone’s keyboard">
+          <KeyboardScreen />
+        </PhoneFrame>
+      </template>
+      <template #art><DitherArt shape="key" label="Ctrl" /></template>
+    </FeatureSection>
+
+    <FeatureSection
+      id="screen"
+      :title="'See the screen.\nSteer it.'"
+      text="Watch your PC live on your phone, zoom into the part you need, and move the pointer right on the picture."
+      :points="[
+        { title: 'Live view', text: 'Pick the quality: sharper, or lighter on your Wi-Fi.' },
+        { title: 'Trackpad mode', text: 'Slide around the screen as if it were a trackpad.' },
+        { title: 'Every monitor', text: 'Switch between the PC’s screens when it has more than one.' },
+      ]"
+    >
+      <template #demo>
+        <PhoneFrame tab="screen" title="Screen" label="The Screen tab: a live picture of the PC’s desktop with display options">
+          <ScreenScreen />
+        </PhoneFrame>
+      </template>
+      <template #art><DitherArt shape="monitor" /></template>
+    </FeatureSection>
+
+    <FeatureSection
+      id="remote"
+      flip
+      :title="'Media, volume\nand power.'"
+      text="Pause the film, turn it down, and put the PC to sleep when you’re done, without getting up."
+      :points="[
+        { title: 'Now playing', text: 'Play, pause and skip in whatever app is playing.' },
+        { title: 'Volume follows', text: 'Change it on the PC and your phone shows it straight away.' },
+        { title: 'Power', text: 'Lock, sleep, restart or shut down, or switch the display off and on.' },
+      ]"
+    >
+      <template #demo>
+        <PhoneFrame tab="remote" title="Remote" label="The Remote tab: media buttons, a volume slider and power options">
+          <RemoteScreen />
+        </PhoneFrame>
+      </template>
+      <template #art><DitherArt shape="power" /></template>
+    </FeatureSection>
+
+    <FeatureSection
+      id="private"
+      :title="'Pairs once.\nStays on your network.'"
+      text="Your phone talks straight to your PC. No account, no cloud, and nothing in between that could read along."
+      :points="[
+        { title: 'Only your phones', text: 'Only a phone that scanned your PC’s code, or typed its PIN, can connect.' },
+        { title: 'Proven every time', text: 'Each connection is signed with the key from pairing, which never crosses the network again.' },
+        { title: 'Nothing collected', text: 'No analytics, no tracking, no ads. Read the privacy policy for the details.' },
+      ]"
+    >
+      <template #demo>
+        <div class="w-full max-w-[560px]">
+          <div class="pair-card">
+            <p class="label">On your PC</p>
+            <p class="mt-3 text-[22px] font-semibold tracking-[-0.01em]">Pair your phone</p>
+            <p class="copy mt-2">Scan the code with CTRL. Only this PC shows it.</p>
+            <div class="mt-6 flex items-center gap-6">
+              <div class="pair-qr"><QrPattern /></div>
+              <dl class="fine grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-ink-2">
+                <dt>Port</dt>
+                <dd class="text-ink">47800</dd>
+                <dt>PIN</dt>
+                <dd class="tracking-[0.15em] text-ink">482 913</dd>
+                <dt>Status</dt>
+                <dd class="flex items-center gap-2 text-ink"><span class="size-1.5 rounded-full bg-ok" />Connected</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </template>
+      <template #art><DitherArt shape="shield" /></template>
+    </FeatureSection>
+
+    <!-- The small things -->
+    <section class="wrap pt-[clamp(6rem,12vw,10rem)]" aria-labelledby="small-title">
+      <h2 id="small-title" v-rise class="headline">The small things.</h2>
+      <div class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div v-rise class="card flex flex-col justify-between overflow-hidden p-6 sm:row-span-2">
+          <div class="grid place-items-center py-6"><DitherArt shape="phone" /></div>
+          <div>
+            <h3 class="h3">iPhone and iPad</h3>
+            <p class="copy mt-2">Liquid Glass design, with layouts for both screens. Android is on the way.</p>
+          </div>
+        </div>
+        <div v-for="thing in smallThings" :key="thing.title" v-rise class="card p-6">
+          <h3 class="h3">{{ thing.title }}</h3>
+          <p class="copy mt-2">{{ thing.text }}</p>
+        </div>
       </div>
     </section>
 
     <ScreenshotStrip />
 
-    <section class="container-site mt-24 sm:mt-32" aria-labelledby="steps-title">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 id="steps-title" class="text-3xl font-semibold tracking-tight sm:text-4xl">Set up in a minute</h2>
-          <p class="mt-3 max-w-2xl text-fg-muted">Your PC and phone just need to be on the same network.</p>
+    <!-- Get CTRL -->
+    <section id="download" class="wrap pt-[clamp(6rem,12vw,10rem)]" aria-labelledby="get-title">
+      <h2 id="get-title" v-rise class="headline">Free on Windows.<br />No strings.</h2>
+      <div v-rise class="card mt-12 grid overflow-hidden md:grid-cols-2">
+        <div class="grid min-h-[320px] place-items-center bg-[#0e0e10] p-8">
+          <DitherArt shape="download" />
         </div>
-        <RouterLink to="/setup" class="inline-flex items-center gap-1.5 text-[15px] font-medium text-steel-200 hover:text-fg">
-          Full setup guide
-          <UiIcon name="arrow-right" :size="16" />
-        </RouterLink>
-      </div>
-      <ol class="mt-10 grid gap-4 md:grid-cols-3">
-        <li v-for="(step, index) in steps" :key="step.title" class="glass rounded-3xl p-6">
-          <span
-            class="grid size-9 place-items-center rounded-full border border-white/15 text-[15px] font-semibold text-steel-100 tabular-nums"
-          >
-            {{ index + 1 }}
-          </span>
-          <h3 class="mt-5 text-lg font-semibold">{{ step.title }}</h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-fg-muted">{{ step.text }}</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="container-site mt-24 sm:mt-32" aria-labelledby="privacy-title">
-      <div class="glass rounded-[2rem] p-7 sm:p-10">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="privacy-title" class="text-3xl font-semibold tracking-tight sm:text-4xl">Private by design</h2>
-          <RouterLink to="/privacy" class="inline-flex items-center gap-1.5 text-[15px] font-medium text-steel-200 hover:text-fg">
-            Privacy policy
-            <UiIcon name="arrow-right" :size="16" />
-          </RouterLink>
-        </div>
-        <div class="mt-9 grid gap-8 md:grid-cols-3">
-          <div v-for="point in privacy" :key="point.title">
-            <UiIcon :name="point.icon" :size="22" class="text-steel-200" />
-            <h3 class="mt-4 text-lg font-semibold">{{ point.title }}</h3>
-            <p class="mt-2 text-[15px] leading-relaxed text-fg-muted">{{ point.text }}</p>
+        <div class="p-7 sm:p-10">
+          <p class="label">CTRL for Windows</p>
+          <p class="mt-4 font-display text-[64px] leading-none font-semibold tracking-[-0.03em]">Free</p>
+          <ul class="mt-7 space-y-3">
+            <li v-for="item in included" :key="item" class="flex items-center gap-3 text-[15px]">
+              <UiIcon name="check" :size="16" class="text-sky" />
+              {{ item }}
+            </li>
+          </ul>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <DownloadButton tone="blue" />
+            <RouterLink to="/setup" class="btn btn-outline">Setup guide</RouterLink>
           </div>
+          <ReleaseMeta class="mt-5 text-ink-3" />
+          <p class="fine mt-1 text-ink-3">Not code-signed yet, so Windows may ask you to confirm.</p>
         </div>
       </div>
     </section>
 
-    <section class="container-site mt-24 text-center sm:mt-32" aria-labelledby="get-title">
-      <img :src="logo" alt="" width="96" height="96" class="mx-auto size-24 rounded-[22px] shadow-2xl shadow-black/60" />
-      <h2 id="get-title" class="mt-8 text-3xl font-semibold tracking-tight sm:text-4xl">Get CTRL</h2>
-      <p class="mx-auto mt-3 max-w-md text-fg-muted">Install it on your PC, get the app on your phone, scan once.</p>
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <DownloadButton />
-        <PhoneAppButtons />
+    <!-- FAQ -->
+    <section class="wrap grid gap-10 pt-[clamp(6rem,12vw,10rem)] lg:grid-cols-[1fr_1.6fr]" aria-labelledby="faq-title">
+      <div>
+        <h2 id="faq-title" v-rise class="headline">Before you<br />start.</h2>
+        <p class="copy mt-5">
+          Something else?
+          <RouterLink to="/support" class="text-ink underline decoration-white/30 underline-offset-4 hover:decoration-white">Support</RouterLink>
+          has more, or ask on
+          <a :href="site.issuesUrl" class="text-ink underline decoration-white/30 underline-offset-4 hover:decoration-white">GitHub</a>.
+        </p>
       </div>
-      <ReleaseMeta class="mt-4" />
+      <div>
+        <FaqItem q="Which phones does CTRL work with?">
+          iPhone and iPad today. An Android app is on the way.
+        </FaqItem>
+        <FaqItem q="Does it need the internet?">
+          No. Your phone talks straight to your PC over your local network, so both need to be on the same Wi-Fi or
+          network.
+        </FaqItem>
+        <FaqItem q="Windows says “Windows protected your PC”.">
+          CTRL is new and isn’t code-signed yet, so SmartScreen asks before running it. Choose More info, then Run
+          anyway.
+        </FaqItem>
+        <FaqItem q="Is it safe to let a phone control my PC?">
+          Only phones that scanned your PC’s code, or typed its PIN, can connect, and they prove it on every
+          connection. Keep the code to yourself, like a password. Nothing leaves your network.
+        </FaqItem>
+        <FaqItem q="How do I remove it?">
+          Open Settings › Apps › Installed apps, find CTRL and choose Uninstall. On your phone, delete the app as usual.
+        </FaqItem>
+      </div>
     </section>
   </div>
 </template>
+
+<style scoped>
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding-top: 136px;
+}
+
+.sky {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: clamp(150px, 24vw, 360px);
+  z-index: -1;
+  background: var(--color-sky);
+}
+
+.hero-copy {
+  color: #fff;
+  text-align: center;
+}
+
+.pair-card {
+  padding: 1.75rem;
+  border-radius: 18px;
+  background: var(--color-surface-2);
+  box-shadow: 0 0 0 1px var(--color-hair);
+}
+
+.pair-qr {
+  flex: none;
+  width: 112px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.pair-qr :deep(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+</style>
