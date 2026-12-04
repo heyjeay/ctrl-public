@@ -131,7 +131,7 @@ static class Program
     static int Uninstall(bool quiet)
     {
         if (!quiet && MessageBox.Show(
-                "Remove CTRL from this PC?\n\nYour iPhone won't be able to control this PC anymore.",
+                "Remove CTRL from this PC?\n\nYour phone won't be able to control this PC anymore.",
                 "Uninstall CTRL", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2)
             != DialogResult.Yes)
         {
@@ -395,7 +395,7 @@ static class Setup
 
         try
         {
-            CreateShortcut(Program.ShortcutPath, exe, "Control this PC from the CTRL app on your iPhone");
+            CreateShortcut(Program.ShortcutPath, exe, "Control this PC from the CTRL app on your phone");
         }
         catch (Exception ex) // CTRL still works without it
         {
@@ -570,7 +570,7 @@ sealed class SetupForm : Form
         heading.Text = "Install CTRL";
 
         message.SetBounds(112, 62, 380, 58);
-        message.Text = "CTRL lets the CTRL app on your iPhone control this PC over your local network. "
+        message.Text = "CTRL lets the CTRL app on your phone control this PC over your local network. "
             + "It installs for your Windows account only, so it doesn't need admin rights.";
 
         startAtSignIn.SetBounds(112, 124, 380, 24);
@@ -832,7 +832,7 @@ sealed class TrayApp : ApplicationContext
         if (launch == Launch.FirstRun)
         {
             tray.ShowBalloonTip(10000, "CTRL is running",
-                "Scan the code in your browser with the CTRL app on your iPhone. "
+                "Scan the code in your browser with the CTRL app on your phone. "
                 + (Program.StartsAtSignIn() ? "CTRL starts with Windows and lives here in the tray." : "CTRL lives here in the tray."),
                 ToolTipIcon.None);
         }

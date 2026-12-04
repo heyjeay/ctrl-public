@@ -65,7 +65,7 @@ const PAGE = /* html */ `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pair your iPhone · CTRL</title>
+<title>Pair your phone · CTRL</title>
 <link rel="icon" href="/logo.png">
 <style>
   :root { color-scheme: dark; --bg: #0b1017; --card: rgba(255,255,255,0.06); --line: rgba(255,255,255,0.12);
@@ -106,14 +106,14 @@ const PAGE = /* html */ `<!doctype html>
 <main>
   <section>
     <header><img src="/logo.png" alt=""><span id="pc">CTRL for Windows</span></header>
-    <h1>Pair your iPhone</h1>
-    <p>Your iPhone and this PC need to be on the same Wi-Fi or network.</p>
+    <h1>Pair your phone</h1>
+    <p>Your phone and this PC need to be on the same Wi-Fi or network.</p>
     <ol>
-      <li><span>Open <strong>CTRL</strong> on your iPhone.</span></li>
+      <li><span>Open <strong>CTRL</strong> on your phone.</span></li>
       <li><span>Tap <strong>Scan QR Code</strong> and point the camera at the code.</span></li>
       <li><span>If Windows asks whether Node.js may use the network, allow it on <strong>private networks</strong>.</span></li>
     </ol>
-    <div class="status" id="status"><span class="dot"></span><span id="status-text">Waiting for your iPhone…</span></div>
+    <div class="status" id="status"><span class="dot"></span><span id="status-text">Waiting for your phone…</span></div>
     <small>This page is only available on this PC. Keep the code private: it lets a phone control this computer.</small>
   </section>
   <aside class="card">
@@ -140,8 +140,8 @@ const PAGE = /* html */ `<!doctype html>
       const status = document.getElementById('status');
       status.classList.toggle('ok', info.connected > 0);
       document.getElementById('status-text').textContent = info.connected > 0
-        ? (info.connected === 1 ? 'Your iPhone is connected' : info.connected + ' phones are connected')
-        : 'Waiting for your iPhone…';
+        ? (info.connected === 1 ? 'Your phone is connected' : info.connected + ' phones are connected')
+        : 'Waiting for your phone…';
     } catch {
       document.getElementById('status-text').textContent = 'CTRL is not running. Start it from the Start menu.';
     }

@@ -2,7 +2,7 @@
   "name": "ctrl-agent",
   "version": "1.0.0",
   "private": true,
-  "description": "CTRL for Windows: lets the CTRL iPhone app control this PC over the local network",
+  "description": "CTRL for Windows: lets the CTRL phone app control this PC over the local network",
   "type": "module",
   "main": "src/index.js",
   "engines": {
