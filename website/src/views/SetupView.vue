@@ -1,7 +1,7 @@
 <script setup>
 import DownloadButton from '@/components/DownloadButton.vue';
-import IphoneButton from '@/components/IphoneButton.vue';
 import PageIntro from '@/components/PageIntro.vue';
+import PhoneAppButtons from '@/components/PhoneAppButtons.vue';
 import ReleaseMeta from '@/components/ReleaseMeta.vue';
 import UiIcon from '@/components/UiIcon.vue';
 import { useLatestRelease } from '@/composables/useLatestRelease';
@@ -21,7 +21,7 @@ const trayMenu = [
   <div class="container-site max-w-3xl">
     <PageIntro
       title="Set up CTRL"
-      lead="You need a Windows 10 or 11 PC and an iPhone or iPad on the same network. It takes about a minute."
+      lead="You need a Windows 10 or 11 PC and a phone on the same network: an iPhone or iPad for now, with Android on the way. It takes about a minute."
     />
 
     <ol class="mt-12 space-y-4">
@@ -31,7 +31,7 @@ const trayMenu = [
           Download CTRL for Windows
         </h2>
         <div class="prose-ctrl mt-4">
-          <p>CTRL for Windows is a small app that lets your iPhone control the PC. It's free.</p>
+          <p>CTRL for Windows is a small app that lets your phone control the PC. It's free.</p>
         </div>
         <div class="mt-5">
           <DownloadButton />
@@ -52,7 +52,7 @@ const trayMenu = [
           </p>
           <p>
             Click <strong>Install</strong>. CTRL installs for your Windows account only, so it doesn't ask for admin
-            rights. Leave <strong>Start CTRL when I sign in to Windows</strong> on, so your iPhone can reach the PC
+            rights. Leave <strong>Start CTRL when I sign in to Windows</strong> on, so your phone can reach the PC
             whenever it's on.
           </p>
         </div>
@@ -78,19 +78,19 @@ const trayMenu = [
       <li class="glass rounded-3xl p-6 sm:p-7">
         <h2 class="flex items-center gap-3 text-xl font-semibold">
           <span class="step">4</span>
-          Pair your iPhone
+          Pair your phone
         </h2>
         <div class="prose-ctrl mt-4">
           <p>
-            Your browser opens the pairing page with a QR code. Open CTRL on your iPhone, tap
-            <strong>Scan QR Code</strong> and point the camera at the code. That's it: your iPhone remembers the PC.
+            Your browser opens the pairing page with a QR code. Open CTRL on your phone, tap
+            <strong>Scan QR Code</strong> and point the camera at the code. That's it: your phone remembers the PC.
           </p>
           <p>
             No camera handy? Tap <strong>Enter Address and PIN</strong> and type in what the pairing page shows.
           </p>
         </div>
         <div class="mt-5">
-          <IphoneButton />
+          <PhoneAppButtons />
         </div>
       </li>
     </ol>

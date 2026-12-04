@@ -17,7 +17,7 @@ const tabs = [
 </script>
 
 <template>
-  <figure class="phone" role="img" aria-label="The CTRL app on an iPhone, showing media, volume and power controls">
+  <figure class="phone" role="img" aria-label="The CTRL app on a phone, showing media, volume and power controls">
     <div class="screen" aria-hidden="true">
       <div class="status">
         <span>9:41</span>
@@ -141,7 +141,7 @@ const tabs = [
 
 .title {
   margin-top: 2px;
-  font-family: var(--font-display);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif; /* iOS large title */
   font-size: 30px;
   font-weight: 700;
   letter-spacing: -0.02em;

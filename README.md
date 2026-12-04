@@ -5,7 +5,7 @@
 <h1 align="center">CTRL</h1>
 
 <p align="center">
-  Control your Windows PC from your iPhone: trackpad, keyboard, media and volume, power, and a live view of the screen, over your own Wi-Fi.
+  Control your Windows PC from your phone: trackpad, keyboard, media and volume, power, and a live view of the screen, over your own Wi-Fi.
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
 ---
 
 This repository holds **CTRL for Windows**, the part that runs on the PC, and the
-[CTRL website](https://heyjeay.github.io/ctrl-public/). The iPhone and iPad app talks to it directly over your
+[CTRL website](https://heyjeay.github.io/ctrl-public/). The phone app (iPhone and iPad today, Android on the way) talks to it directly over your
 local network: no account, no cloud.
 
 ## Install
@@ -31,7 +31,7 @@ local network: no account, no cloud.
 3. Click **Install**. It installs for your Windows account only (no admin rights) into `%LOCALAPPDATA%\Programs\CTRL`,
    adds CTRL to the Start menu and, unless you untick it, starts CTRL when you sign in.
 4. When Windows Firewall asks about **Node.js JavaScript Runtime**, allow it on private networks.
-5. Your browser opens the pairing page. Scan the QR code with the CTRL app on your iPhone.
+5. Your browser opens the pairing page. Scan the QR code with the CTRL app on your phone.
 
 CTRL then sits in the notification area. Click its icon for the pairing page; right-click it to turn
 *Start when I sign in* on or off, open the log, or quit. Uninstall it from **Settings › Apps › Installed apps**.
@@ -95,4 +95,4 @@ npm run dev
 ```
 
 Pushing changes under `website/` to `main` publishes the site through [`pages.yml`](.github/workflows/pages.yml). Set
-the App Store link in [`website/src/config/site.js`](website/src/config/site.js) once the iPhone app is live.
+the App Store and Google Play links in [`website/src/config/site.js`](website/src/config/site.js) once the phone apps are live.

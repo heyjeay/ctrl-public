@@ -1,8 +1,9 @@
 <script setup>
 import DownloadButton from '@/components/DownloadButton.vue';
-import IphoneButton from '@/components/IphoneButton.vue';
+import PhoneAppButtons from '@/components/PhoneAppButtons.vue';
 import PhoneMockup from '@/components/PhoneMockup.vue';
 import ReleaseMeta from '@/components/ReleaseMeta.vue';
+import ScreenshotStrip from '@/components/ScreenshotStrip.vue';
 import UiIcon from '@/components/UiIcon.vue';
 
 const logo = `${import.meta.env.BASE_URL}logo.png`;
@@ -34,9 +35,9 @@ const features = [
     text: 'Lock, sleep, restart or shut down the PC, or switch the display off and wake it again.',
   },
   {
-    icon: 'tablet',
-    title: 'iPhone and iPad',
-    text: 'Feels at home on iOS, with the Liquid Glass look and layouts made for both screens.',
+    icon: 'smartphone',
+    title: 'Made for your phone',
+    text: 'At home on iPhone and iPad, with the Liquid Glass look and layouts for both. Android is on the way.',
   },
 ];
 
@@ -47,11 +48,11 @@ const steps = [
   },
   {
     title: 'Scan the code',
-    text: 'Your browser shows a QR code. Open CTRL on your iPhone and scan it.',
+    text: 'Your browser shows a QR code. Open CTRL on your phone and scan it.',
   },
   {
     title: 'You’re in control',
-    text: 'CTRL starts with Windows and waits in the tray, so your iPhone can reach your PC whenever it’s on.',
+    text: 'CTRL starts with Windows and waits in the tray, so your phone can reach your PC whenever it’s on.',
   },
 ];
 
@@ -59,7 +60,7 @@ const privacy = [
   {
     icon: 'wifi',
     title: 'Stays on your network',
-    text: 'Your iPhone talks straight to your PC over your own network. No cloud, no account, no sign-up.',
+    text: 'Your phone talks straight to your PC over your own network. No cloud, no account, no sign-up.',
   },
   {
     icon: 'key',
@@ -79,15 +80,15 @@ const privacy = [
     <section class="container-site grid items-center gap-14 pt-14 pb-8 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pt-24">
       <div>
         <h1 class="max-w-xl text-[2.6rem] leading-[1.05] font-bold tracking-tight sm:text-6xl">
-          Control your Windows PC from your iPhone.
+          Control your Windows PC from your phone.
         </h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-fg-muted">
-          CTRL turns your iPhone into a trackpad, a keyboard and a remote for your PC, with media keys, volume, power
+          CTRL turns your phone into a trackpad, a keyboard and a remote for your PC, with media keys, volume, power
           controls and a live view of the screen. All over your own Wi-Fi.
         </p>
         <div class="mt-9 flex flex-wrap items-center gap-3">
           <DownloadButton />
-          <IphoneButton />
+          <PhoneAppButtons />
         </div>
         <ReleaseMeta class="mt-4" />
       </div>
@@ -110,11 +111,13 @@ const privacy = [
       </div>
     </section>
 
+    <ScreenshotStrip />
+
     <section class="container-site mt-24 sm:mt-32" aria-labelledby="steps-title">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 id="steps-title" class="text-3xl font-semibold tracking-tight sm:text-4xl">Set up in a minute</h2>
-          <p class="mt-3 max-w-2xl text-fg-muted">Your PC and iPhone just need to be on the same network.</p>
+          <p class="mt-3 max-w-2xl text-fg-muted">Your PC and phone just need to be on the same network.</p>
         </div>
         <RouterLink to="/setup" class="inline-flex items-center gap-1.5 text-[15px] font-medium text-steel-200 hover:text-fg">
           Full setup guide
@@ -156,10 +159,10 @@ const privacy = [
     <section class="container-site mt-24 text-center sm:mt-32" aria-labelledby="get-title">
       <img :src="logo" alt="" width="96" height="96" class="mx-auto size-24 rounded-[22px] shadow-2xl shadow-black/60" />
       <h2 id="get-title" class="mt-8 text-3xl font-semibold tracking-tight sm:text-4xl">Get CTRL</h2>
-      <p class="mx-auto mt-3 max-w-md text-fg-muted">Install it on your PC, get the app on your iPhone, scan once.</p>
+      <p class="mx-auto mt-3 max-w-md text-fg-muted">Install it on your PC, get the app on your phone, scan once.</p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <DownloadButton />
-        <IphoneButton />
+        <PhoneAppButtons />
       </div>
       <ReleaseMeta class="mt-4" />
     </section>

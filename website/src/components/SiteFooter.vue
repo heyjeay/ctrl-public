@@ -1,7 +1,8 @@
 <script setup>
+import UiIcon from '@/components/UiIcon.vue';
 import { site } from '@/config/site';
 
-const logo = `${import.meta.env.BASE_URL}favicon.png`;
+const { credit } = site;
 </script>
 
 <template>
@@ -9,9 +10,9 @@ const logo = `${import.meta.env.BASE_URL}favicon.png`;
     <div
       class="container-site flex flex-col gap-6 py-10 text-[14px] text-fg-subtle sm:flex-row sm:items-center sm:justify-between"
     >
-      <p class="flex items-center gap-2.5">
-        <img :src="logo" alt="" width="24" height="24" class="size-6 rounded-md" />
-        <span><span class="text-fg">CTRL</span> · Control your Windows PC from your iPhone</span>
+      <p class="flex items-baseline gap-3">
+        <span class="font-display text-[19px] font-extrabold tracking-[-0.01em] text-fg">CTRL</span>
+        <span>Control your Windows PC from your phone</span>
       </p>
       <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2">
         <RouterLink to="/setup" class="hover:text-fg">Setup</RouterLink>
@@ -20,8 +21,23 @@ const logo = `${import.meta.env.BASE_URL}favicon.png`;
         <a :href="site.repoUrl" class="hover:text-fg">GitHub</a>
       </nav>
     </div>
-    <p class="container-site pb-10 text-[13px] text-fg-subtle">
-      Windows is a trademark of Microsoft. iPhone and iPad are trademarks of Apple. CTRL is not affiliated with either.
-    </p>
+    <div
+      class="container-site flex flex-col gap-3 pb-10 text-[13px] text-fg-subtle sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span>Made with love by <span class="text-fg">{{ credit.name }}</span></span>
+        <template v-if="credit.discordUrl">
+          <span aria-hidden="true">·</span>
+          <a :href="credit.discordUrl" class="inline-flex items-center gap-1.5 hover:text-fg" rel="noopener">
+            <UiIcon name="discord" :size="15" />
+            Discord
+          </a>
+        </template>
+      </p>
+      <p>
+        Windows is a trademark of Microsoft, iPhone and iPad of Apple, and Android of Google. CTRL isn't affiliated with
+        any of them.
+      </p>
+    </div>
   </footer>
 </template>

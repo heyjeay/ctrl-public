@@ -15,17 +15,18 @@ import { site } from '@/config/site';
     <div class="prose-ctrl mt-10">
       <h2>How CTRL works</h2>
       <p>
-        CTRL has two parts: the iPhone and iPad app, and CTRL for Windows, which runs on your PC. The app connects
+        CTRL has two parts: the phone app (for iPhone and iPad today) and CTRL for Windows, which runs on your PC. The
+        app connects
         directly to your PC over your local network. Your commands (pointer movements, typing, media, volume and power
         actions) go from the app to the PC, and when you use the Screen tab, pictures of your screen go from the PC to
         the app. None of it passes through anyone else's servers.
       </p>
 
-      <h2>The iPhone and iPad app</h2>
+      <h2>The phone app</h2>
       <ul>
         <li>
           <strong>Pairing details.</strong> The name, address and port of the PCs you pair, and the key that proves your
-          device is paired, are stored on your device in the iOS Keychain.
+          device is paired, are stored on your device in its secure storage (the Keychain on iPhone and iPad).
         </li>
         <li>
           <strong>Settings.</strong> Your preferences, such as pointer speed and scrolling direction, are stored on your

@@ -12,12 +12,12 @@ const pairingPage = `http://localhost:${site.agentPort}/pair`;
 
     <div class="mt-12 space-y-3">
       <details class="faq glass rounded-3xl" open>
-        <summary>My iPhone can't find or connect to my PC</summary>
+        <summary>My phone can't find or connect to my PC</summary>
         <div class="prose-ctrl">
           <ul>
             <li>Make sure CTRL is running on the PC: its icon is in the notification area next to the clock.</li>
             <li>
-              Put the iPhone and the PC on the same network. Guest Wi-Fi often keeps devices apart, and some VPNs do too.
+              Put the phone and the PC on the same network. Guest Wi-Fi often keeps devices apart, and some VPNs do too.
             </li>
             <li>
               Set the PC's network to private: <strong>Settings › Network &amp; internet</strong>, choose the connection,
@@ -97,7 +97,7 @@ const pairingPage = `http://localhost:${site.agentPort}/pair`;
         <div class="prose-ctrl">
           <p>
             Open <strong>Settings › Apps › Installed apps</strong>, find <strong>CTRL</strong> and choose
-            <strong>Uninstall</strong>. On the iPhone, delete the app as usual.
+            <strong>Uninstall</strong>. On your phone, delete the app as usual.
           </p>
         </div>
       </details>
