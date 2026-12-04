@@ -20,6 +20,6 @@ export const site = {
   },
 
   // Shown until the GitHub API answers (or if it can't be reached).
-  fallbackRelease: { version: '1.0.0', sizeMb: 32 },
+  fallbackRelease: { version: '1.0.0', sizeMb: 36 },
   agentPort: 47800,
 };
