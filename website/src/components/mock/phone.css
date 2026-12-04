@@ -1,24 +1,86 @@
-/* The CTRL app drawn in HTML, for the site's illustrations. Laid out at 300 × 620 px; a parent shrinks it
-   with `zoom`. Neutral colours and SF Pro on Apple devices, like the app itself. */
+/* The CTRL app drawn in HTML on an iPhone Pro, for the site's illustrations. Laid out at 300 × 626 px; a
+   parent shrinks it with `zoom`. Neutral colours and SF Pro on Apple devices, like the app itself. */
 
+/* Natural titanium band */
 .ph {
   position: relative;
   flex: none;
   width: 300px;
-  height: 620px;
-  padding: 10px;
-  border-radius: 54px;
-  background: linear-gradient(160deg, #3a4556, #151a22 38%, #0d1117 70%, #2a3341);
+  height: 626px;
+  padding: 4px;
+  border-radius: 58px;
+  background: linear-gradient(135deg, #a3a5ab 0%, #4a4c51 10%, #2b2c30 50%, #4a4c51 90%, #a3a5ab 100%);
   box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 0 0 1px rgb(255 255 255 / 0.22),
+    0 0 0 1px rgb(0 0 0 / 0.55),
     0 50px 120px -40px rgb(0 0 0 / 0.9);
+}
+
+.ph-side {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6d6f75, #2e2f33);
+}
+
+.ph-side.action {
+  top: 118px;
+  left: -2px;
+  height: 28px;
+}
+
+.ph-side.volume-up {
+  top: 168px;
+  left: -2px;
+  height: 52px;
+}
+
+.ph-side.volume-down {
+  top: 230px;
+  left: -2px;
+  height: 52px;
+}
+
+.ph-side.power {
+  top: 196px;
+  right: -2px;
+  height: 82px;
+  background: linear-gradient(270deg, #6d6f75, #2e2f33);
+}
+
+.ph-side.camera-control {
+  top: 388px;
+  right: -1px;
+  width: 2px;
+  height: 44px;
+  background: #2a2b2f;
+}
+
+/* Black border around the display */
+.ph-bezel {
+  height: 100%;
+  padding: 9px;
+  border-radius: 54px;
+  background: #030303;
+}
+
+.ph-island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  z-index: 3;
+  width: 92px;
+  height: 27px;
+  border-radius: 14px;
+  background: #000;
+  transform: translateX(-50%);
 }
 
 .ph-screen {
   position: relative;
   height: 100%;
   overflow: hidden;
-  border-radius: 44px;
+  border-radius: 45px;
   background:
     radial-gradient(120% 70% at 15% 0%, #4d6684 0%, transparent 60%),
     radial-gradient(90% 60% at 100% 65%, #2c3d55 0%, transparent 65%),
@@ -43,33 +105,74 @@
     linear-gradient(180deg, #10303a, #071016);
 }
 
+/* Status bar either side of the Dynamic Island */
 .ph-status {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 28px 0;
-  font-size: 14px;
+  height: 49px;
+  padding: 0 26px 0 36px;
+  font-size: 15px;
   font-weight: 600;
+}
+
+.ph-time {
+  letter-spacing: -0.01em;
+}
+
+.ph-status-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ph-signal {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 11px;
+}
+
+.ph-signal i {
+  width: 3px;
+  border-radius: 1px;
+  background: #fff;
+}
+
+.ph-signal i:nth-child(1) {
+  height: 4px;
+}
+
+.ph-signal i:nth-child(2) {
+  height: 6px;
+}
+
+.ph-signal i:nth-child(3) {
+  height: 8.5px;
+}
+
+.ph-signal i:nth-child(4) {
+  height: 11px;
 }
 
 .ph-battery {
   width: 24px;
-  height: 11px;
-  padding: 1px;
-  border: 1px solid rgb(255 255 255 / 0.6);
+  height: 11.5px;
+  padding: 1.5px;
+  border: 1px solid rgb(255 255 255 / 0.55);
   border-radius: 3.5px;
 }
 
 .ph-battery > span {
   display: block;
-  width: 72%;
+  width: 78%;
   height: 100%;
   border-radius: 1.5px;
   background: #fff;
 }
 
 .ph-head {
-  padding: 20px 22px 0;
+  padding: 4px 22px 0;
 }
 
 .ph-connected {
