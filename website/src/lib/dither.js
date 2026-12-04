@@ -1,6 +1,6 @@
 // Ordered (Bayer) dithering for the site's pixel art: the sky behind the hero, the feature icons and the
-// footer wordmark. Each piece is drawn once per size on a small canvas and scaled up with crisp pixels,
-// so after the first paint it costs nothing.
+// footer wordmark. Everything is drawn on small canvases scaled up with crisp pixels. The objects and the
+// wordmark are drawn once; the sky's clouds drift, re-dithering only the band where they are.
 
 // 8×8 Bayer matrix: the threshold pattern that turns smooth shades into evenly spread pixels.
 const BAYER = [
@@ -49,42 +49,139 @@ function clouds(x, y, seed) {
   return (noise(x, y, seed) * 0.57 + noise(x * 2, y * 2, seed + 1) * 0.29 + noise(x * 4, y * 4, seed + 2) * 0.14) - 0.5;
 }
 
-/**
- * The hero sky: transparent (the blue behind shows) at the top, breaking up into darker blues and then
- * the page background towards the bottom, with cloudy edges.
- * `start` and `end` are where the break-up begins and where it is complete, as fractions of the height.
- */
-export function paintSky(canvas, width, height, { pixel = 2.5, start = 0.42, end = 0.96, seed = 11 } = {}) {
-  const w = Math.max(1, Math.round(width / pixel));
-  const h = Math.max(1, Math.round(height / pixel));
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext('2d');
-  const image = ctx.createImageData(w, h);
-  const data = image.data;
-  const palette = SKY_PALETTE.map(rgb);
-  const levels = palette.length - 1;
-  const span = end - start;
+// The same noise, repeating every `period` lattice cells across, so it can scroll sideways forever.
+function tileNoise(x, y, period, seed) {
+  const xi = Math.floor(x);
+  const yi = Math.floor(y);
+  const xf = x - xi;
+  const yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf);
+  const v = yf * yf * (3 - 2 * yf);
+  const x0 = ((xi % period) + period) % period;
+  const x1 = (x0 + 1) % period;
+  const a = hash(x0, yi, seed);
+  const b = hash(x1, yi, seed);
+  const c = hash(x0, yi + 1, seed);
+  const d = hash(x1, yi + 1, seed);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
 
-  for (let y = 0; y < h; y++) {
-    const yn = y / h;
-    const base = (yn - start) / span;
-    if (base < -0.3) continue; // still pure sky
-    const floor = (yn - (end - 0.04)) / 0.04; // forces full background at the very bottom
-    for (let x = 0; x < w; x++) {
-      const t = Math.max(base + clouds(x / 48, y / 17, seed) * 0.6, floor);
-      if (t <= 0) continue;
-      const i = dither(t, levels, x, y);
-      if (i === 0) continue;
-      const c = palette[i];
-      const o = (y * w + x) * 4;
-      data[o] = c[0];
-      data[o + 1] = c[1];
-      data[o + 2] = c[2];
-      data[o + 3] = 255;
+function tileClouds(x, y, period, seed) {
+  return (
+    tileNoise(x, y, period, seed) * 0.57 +
+    tileNoise(x * 2, y * 2, period * 2, seed + 1) * 0.29 +
+    tileNoise(x * 4, y * 4, period * 4, seed + 2) * 0.14 -
+    0.5
+  );
+}
+
+// little-endian RGBA packed into one 32-bit pixel
+const packed = (hex) => {
+  const [r, g, b] = rgb(hex);
+  return ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+};
+const THRESHOLDS = Float32Array.from(BAYER, (b) => (b + 0.5) / 64);
+
+/**
+ * The hero sky: transparent at the top (the blue behind shows through), breaking up into darker blues
+ * and then the page background towards the bottom, with cloudy edges that drift.
+ * `start` and `end` are where the break-up begins and where it is complete, as fractions of the height.
+ *
+ * resize() works out two repeating cloud layers for the band where anything happens (the slow part,
+ * once per size). frame() then just slides them past each other and re-dithers that band: a few
+ * milliseconds, and nothing at all above or below it.
+ */
+export function createSky(canvas, { start = 0.5, end = 0.96, seed = 11 } = {}) {
+  const ctx = canvas.getContext('2d');
+  const palette = Uint32Array.from(SKY_PALETTE, packed);
+  const levels = palette.length - 1;
+  const background = palette[levels];
+  const reach = 0.36; // how far the clouds push the edge up or down, as a share of the break-up's height
+  let w = 0;
+  let period = 0;
+  let top = 0;
+  let rows = 0;
+  let base = null;
+  let floor = null;
+  let layerA = null;
+  let layerB = null;
+  let image = null;
+  let pixels = null;
+  let fresh = false;
+
+  function resize(width, height, pixel) {
+    w = Math.max(1, Math.round(width / pixel));
+    const h = Math.max(1, Math.round(height / pixel));
+    canvas.width = w;
+    canvas.height = h;
+    const span = end - start;
+    top = Math.max(0, Math.floor((start - span * reach) * h)); // above: always sky
+    const bottom = Math.min(h, Math.ceil(Math.min(end, start + span * (1 + reach)) * h)); // below: always background
+    rows = Math.max(0, bottom - top);
+    period = Math.ceil(w / 192) * 192; // a whole number of lattice cells for every octave of both layers
+
+    base = new Float32Array(rows);
+    floor = new Float32Array(rows);
+    layerA = new Float32Array(rows * period);
+    layerB = new Float32Array(rows * period);
+    for (let r = 0; r < rows; r++) {
+      const y = top + r;
+      const yn = y / h;
+      base[r] = (yn - start) / span;
+      floor[r] = (yn - (end - 0.04)) / 0.04; // full background at the very bottom
+      const row = r * period;
+      for (let x = 0; x < period; x++) {
+        layerA[row + x] = tileClouds(x / 48, y / 17, period / 48, seed);
+        layerB[row + x] = tileClouds(x / 64, y / 22, period / 64, seed + 7);
+      }
+    }
+
+    image = ctx.createImageData(w, h);
+    pixels = new Uint32Array(image.data.buffer);
+    pixels.fill(background, (top + rows) * w);
+    fresh = true;
+  }
+
+  /** Draws the clouds as they are `ms` milliseconds into the animation. */
+  function frame(ms) {
+    if (!pixels) return;
+    const shiftA = Math.floor(ms * 0.011) % period; // pixels per millisecond
+    const shiftB = Math.floor(ms * 0.0065) % period;
+    for (let r = 0; r < rows; r++) {
+      const y = top + r;
+      const b = base[r];
+      const f = floor[r];
+      const row = r * period;
+      const out = y * w;
+      const ty = (y & 7) * 8;
+      for (let x = 0; x < w; x++) {
+        let xa = x + shiftA;
+        if (xa >= period) xa -= period;
+        let xb = x - shiftB;
+        if (xb < 0) xb += period;
+        let t = b + (layerA[row + xa] * 0.65 + layerB[row + xb] * 0.35) * 2 * reach;
+        if (t < f) t = f;
+        let color = 0;
+        if (t >= 1) {
+          color = background;
+        } else if (t > 0) {
+          const v = t * levels;
+          let i = v | 0;
+          if (v - i > THRESHOLDS[ty + (x & 7)]) i++;
+          color = i === 0 ? 0 : palette[i];
+        }
+        pixels[out + x] = color;
+      }
+    }
+    if (fresh) {
+      ctx.putImageData(image, 0, 0);
+      fresh = false;
+    } else {
+      ctx.putImageData(image, 0, 0, 0, top, w, rows); // only the band changes
     }
   }
-  ctx.putImageData(image, 0, 0);
+
+  return { resize, frame };
 }
 
 // Objects, drawn in a 100×100 box: a body that gets extruded into a solid shape, plus marks on its face.

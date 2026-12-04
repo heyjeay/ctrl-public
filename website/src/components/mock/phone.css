@@ -28,6 +28,21 @@
   text-align: left;
 }
 
+/* Wallpapers you can pick in the app (cool tones only) */
+.ph-screen.ph-wall-indigo {
+  background:
+    radial-gradient(120% 70% at 18% 0%, #6366e8 0%, transparent 60%),
+    radial-gradient(100% 70% at 100% 70%, #1f6f8b 0%, transparent 65%),
+    linear-gradient(180deg, #1d2156, #0a0d1f);
+}
+
+.ph-screen.ph-wall-teal {
+  background:
+    radial-gradient(110% 60% at 10% 8%, #2a9d8f 0%, transparent 60%),
+    radial-gradient(90% 60% at 100% 62%, #3d5a80 0%, transparent 65%),
+    linear-gradient(180deg, #10303a, #071016);
+}
+
 .ph-status {
   display: flex;
   align-items: center;
@@ -408,6 +423,130 @@
 .ph-seg > span.on {
   background: rgb(255 255 255 / 0.9);
   color: #0b1017;
+}
+
+/* Pairing */
+.ph-pair {
+  display: grid;
+  justify-items: center;
+  padding: 26px 24px 0;
+  text-align: center;
+}
+
+.ph-applogo {
+  width: 78px;
+  height: 78px;
+  border-radius: 19px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.45);
+}
+
+.ph-pair-title {
+  margin-top: 16px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ph-steps {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.ph-steps li {
+  display: flex;
+  gap: 10px;
+}
+
+.ph-steps b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  font-size: 12px;
+}
+
+.ph-actions {
+  position: absolute;
+  right: 18px;
+  bottom: 38px;
+  left: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.ph-primary,
+.ph-secondary {
+  display: grid;
+  place-items: center;
+  height: 50px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ph-primary {
+  background: #fff;
+  color: #0b1017;
+}
+
+.ph-secondary {
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.12);
+}
+
+/* Settings: grouped rows */
+.ph-gtitle {
+  margin: 2px 0 6px 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.5);
+}
+
+.ph-group {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.ph-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+
+.ph-row + .ph-row {
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.ph-row .v {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgb(255 255 255 / 0.55);
+}
+
+.ph-row .ph-track {
+  max-width: 120px;
+}
+
+.ph-row .ph-knob {
+  width: 18px;
+  height: 18px;
 }
 
 /* Tab bar */

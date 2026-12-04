@@ -293,6 +293,52 @@
   }
 }
 
+/* Page-load entrance: `enter` fades up after --d; `word` rises out of its `mask`, one word after another */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes word-rise {
+  from {
+    transform: translateY(105%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+.enter {
+  animation: fade-up 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.enter-slow {
+  animation-duration: 900ms;
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.14em; /* room for descenders */
+  margin-bottom: -0.14em;
+  vertical-align: top;
+}
+
+.word {
+  display: inline-block;
+  animation: word-rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
 /* v-rise (src/lib/rise.js) */
 .rise {
   opacity: 0;
@@ -324,5 +370,10 @@
   .rise,
   .btn {
     transition: none;
+  }
+
+  .enter,
+  .word {
+    animation: none;
   }
 }

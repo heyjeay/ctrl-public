@@ -1,6 +1,4 @@
 <script setup>
-import { computed } from 'vue';
-
 import DitherArt from '@/components/DitherArt.vue';
 import DitherSky from '@/components/DitherSky.vue';
 import DownloadButton from '@/components/DownloadButton.vue';
@@ -16,14 +14,9 @@ import TrackpadScreen from '@/components/mock/TrackpadScreen.vue';
 import PhoneAppButtons from '@/components/PhoneAppButtons.vue';
 import ReleaseMeta from '@/components/ReleaseMeta.vue';
 import ScreenshotStrip from '@/components/ScreenshotStrip.vue';
-import StatNumber from '@/components/StatNumber.vue';
 import UiIcon from '@/components/UiIcon.vue';
 import VersionPill from '@/components/VersionPill.vue';
-import { useLatestRelease } from '@/composables/useLatestRelease';
 import { site } from '@/config/site';
-
-const { release } = useLatestRelease();
-const downloadSize = computed(() => String(release.value.sizeMb));
 
 const smallThings = [
   {
@@ -40,6 +33,9 @@ const smallThings = [
   { title: 'Gone in one click', text: 'Uninstall from Settings › Apps and everything CTRL added goes with it.' },
 ];
 
+// The headline rises word by word, like the reference effect: 120 ms, then 55 ms per word.
+const headline = 'Control your PC from your phone.'.split(' ').map((word, i) => ({ word, delay: `${120 + i * 55}ms` }));
+
 const included = [
   'Windows 10 and 11',
   'Installs without admin rights',
@@ -55,33 +51,29 @@ const included = [
     <section class="hero">
       <div class="sky" aria-hidden="true"><DitherSky /></div>
       <div class="wrap hero-copy">
-        <VersionPill />
-        <h1 class="display mx-auto mt-6 max-w-[15ch]">Control your Windows PC from your phone.</h1>
-        <p class="lead mx-auto mt-6 max-w-[640px] text-white/95">
+        <div class="enter" style="--d: 60ms"><VersionPill /></div>
+        <h1 class="display mx-auto mt-6 max-w-[15ch]">
+          <template v-for="(item, i) in headline" :key="i">
+            <span class="mask"><span class="word" :style="{ '--d': item.delay }">{{ item.word }}</span></span>{{ i < headline.length - 1 ? ' ' : '' }}
+          </template>
+        </h1>
+        <p class="lead enter mx-auto mt-6 max-w-[640px] text-white/95" style="--d: 520ms">
           A trackpad, a keyboard, media keys, volume, power and a live view of the screen, on the phone in your
           hand. It all stays on your own Wi-Fi.
         </p>
-        <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <div class="enter mt-9 flex flex-wrap justify-center gap-3" style="--d: 520ms">
           <DownloadButton tone="white" />
           <PhoneAppButtons tone="sky" />
         </div>
-        <p class="fine mt-5 text-white/90">
+        <p class="fine enter mt-5 text-white/90" style="--d: 520ms">
           Free for Windows 10 and 11. No account.<br />
           For iPhone and iPad, with Android on the way.
         </p>
       </div>
       <div class="wrap mt-14 sm:mt-16">
-        <HeroScene />
-      </div>
-    </section>
-
-    <!-- Numbers -->
-    <section class="wrap" aria-label="CTRL in numbers">
-      <div class="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-hair pt-12 md:grid-cols-4">
-        <StatNumber value="4" caption="Tabs: remote, trackpad, keyboard and screen" />
-        <StatNumber value="1" caption="QR code to scan, once" />
-        <StatNumber value="0" caption="Accounts, sign-ups or cloud servers" />
-        <StatNumber :value="downloadSize" unit="MB" caption="Download for Windows, Node.js included" />
+        <div class="scene-rise">
+          <div class="enter enter-slow" style="--d: 640ms"><HeroScene /></div>
+        </div>
       </div>
     </section>
 
@@ -294,6 +286,28 @@ const included = [
 .hero-copy {
   color: #fff;
   text-align: center;
+}
+
+/* As the page scrolls, the scene grows to full size and lifts a little (scroll-driven, where supported). */
+@keyframes scene-rise {
+  from {
+    transform: scale(0.92);
+  }
+
+  to {
+    transform: translateY(-16px) scale(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scene-rise {
+      transform-origin: 50% 0;
+      animation: scene-rise linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 600px;
+    }
+  }
 }
 
 .pair-card {

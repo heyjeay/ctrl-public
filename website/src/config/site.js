@@ -19,12 +19,31 @@ export const site = {
     { platform: 'android', label: 'Get it for Android', url: '' },
   ],
 
-  // App screenshots for the home page, from website/public/screenshots/. The section stays hidden
-  // while this list is empty. Example: { src: 'screenshots/remote.jpg', caption: 'Remote', alt: '…' }
-  screenshots: [],
+  // The "A look at the app" row on the home page. For now these are placeholders drawn in HTML (`mock`:
+  // pair, settings, remote, trackpad, keyboard or screen). For a real screenshot, put the image in
+  // website/public/screenshots/ and use { src: 'screenshots/remote.jpg', caption: 'Remote', alt: '…' }.
+  screenshots: [
+    {
+      mock: 'pair',
+      caption: 'Pair once',
+      alt: 'The pairing screen, with buttons to scan the QR code or enter the address and PIN',
+    },
+    {
+      mock: 'remote',
+      wallpaper: 'indigo',
+      caption: 'Remote, with a wallpaper',
+      alt: 'The Remote tab over a blue wallpaper: media, volume and power controls',
+    },
+    { mock: 'screen', caption: 'Screen', alt: 'The Screen tab: a live view of the PC with display options' },
+    {
+      mock: 'settings',
+      caption: 'Settings',
+      alt: 'Settings: the paired PC, pointer speed, natural scrolling, haptics and wallpaper',
+    },
+  ],
 
-  // The footer credit. The Discord link appears once `discordUrl` is set.
-  credit: { name: 'Jeay', discordUrl: '' },
+  // The footer credit, with the same Discord server as Tabscape.
+  credit: { name: 'Jeay', discordUrl: 'https://discord.gg/T5bF56tvyj' },
 
   // Shown until the GitHub API answers (or if it can't be reached).
   fallbackRelease: { version: '1.0.0', sizeMb: 36 },

@@ -1,9 +1,26 @@
 <script setup>
+import KeyboardScreen from '@/components/mock/KeyboardScreen.vue';
+import PairScreen from '@/components/mock/PairScreen.vue';
+import PhoneFrame from '@/components/mock/PhoneFrame.vue';
+import RemoteScreen from '@/components/mock/RemoteScreen.vue';
+import ScreenScreen from '@/components/mock/ScreenScreen.vue';
+import SettingsScreen from '@/components/mock/SettingsScreen.vue';
+import TrackpadScreen from '@/components/mock/TrackpadScreen.vue';
 import { site } from '@/config/site';
 
-// App screenshots, listed in config/site.js. Hidden until there are some.
+// "A look at the app": the shots listed in config/site.js, either real screenshots (`src`) or
+// placeholders drawn in HTML (`mock`). Hidden while the list is empty.
 const base = import.meta.env.BASE_URL;
 const shots = site.screenshots;
+
+const MOCKS = {
+  pair: { screen: PairScreen, frame: { status: '', tabs: false } },
+  settings: { screen: SettingsScreen, frame: { title: 'Settings', status: '', tabs: false } },
+  remote: { screen: RemoteScreen, frame: { title: 'Remote', tab: 'remote' } },
+  trackpad: { screen: TrackpadScreen, frame: { title: 'Trackpad', tab: 'trackpad' } },
+  keyboard: { screen: KeyboardScreen, frame: { title: 'Keyboard', tab: 'keyboard' } },
+  screen: { screen: ScreenScreen, frame: { title: 'Screen', tab: 'screen' } },
+};
 </script>
 
 <template>
@@ -12,8 +29,13 @@ const shots = site.screenshots;
       <h2 id="shots-title" v-rise class="headline">A look at the app.</h2>
     </div>
     <div class="wrap strip mt-12">
-      <figure v-for="shot in shots" :key="shot.src" v-rise class="shot">
-        <div class="frame">
+      <figure v-for="shot in shots" :key="shot.src || shot.mock + shot.caption" v-rise class="shot">
+        <div v-if="shot.mock && MOCKS[shot.mock]" class="mock">
+          <PhoneFrame v-bind="MOCKS[shot.mock].frame" :wallpaper="shot.wallpaper || 'steel'" :label="shot.alt">
+            <component :is="MOCKS[shot.mock].screen" />
+          </PhoneFrame>
+        </div>
+        <div v-else class="frame">
           <img :src="base + shot.src" :alt="shot.alt" width="1179" height="2556" loading="lazy" decoding="async" />
         </div>
         <figcaption class="fine">{{ shot.caption }}</figcaption>
@@ -54,6 +76,15 @@ const shots = site.screenshots;
     min-width: 0;
     max-width: 15rem;
   }
+}
+
+.mock {
+  display: flex;
+  justify-content: center;
+}
+
+.mock :deep(.ph) {
+  zoom: 0.74;
 }
 
 .frame {

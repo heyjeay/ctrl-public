@@ -5,7 +5,7 @@
 <h1 align="center">CTRL</h1>
 
 <p align="center">
-  Control your Windows PC from your phone: trackpad, keyboard, media and volume, power, and a live view of the screen, over your own Wi-Fi.
+  Control your PC from your phone: trackpad, keyboard, media and volume, power, and a live view of the screen, over your own Wi-Fi.
 </p>
 
 <p align="center">

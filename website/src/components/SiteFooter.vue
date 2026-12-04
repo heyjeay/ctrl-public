@@ -41,7 +41,7 @@ const columns = [
       <div>
         <p class="font-display text-[26px] font-extrabold tracking-[-0.01em]">CTRL</p>
         <p class="mt-3 max-w-xs text-[17px] font-semibold leading-snug tracking-[-0.01em]">
-          Control your Windows PC from your phone.
+          Control your PC from your phone.
         </p>
         <p class="fine mt-3 text-ink-3">Free for Windows 10 and 11. No account.</p>
         <p class="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-ink-2">
