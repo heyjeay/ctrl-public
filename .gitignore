@@ -1,0 +1,17 @@
+node_modules/
+*.log
+
+# Windows build output (windows/build.ps1)
+windows/.build/
+windows/dist/
+
+# Made at runtime by the agent: config.json holds this PC's pairing key, never commit it
+windows/agent/config.json
+windows/agent/native/bin/
+windows/agent/assets/ctrl.ico
+
+# Website build output
+website/dist/
+
+.DS_Store
+Thumbs.db

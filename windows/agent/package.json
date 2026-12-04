@@ -1,0 +1,20 @@
+{
+  "name": "ctrl-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CTRL for Windows: lets the CTRL iPhone app control this PC over the local network",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js --debug --dry-run --host 127.0.0.1",
+    "build:helper": "node src/build-helper.js --force"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.23.1"
+  }
+}

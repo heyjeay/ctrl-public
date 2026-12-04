@@ -1,0 +1,50 @@
+name: Release
+
+# Push a version tag (git tag v1.0.1 && git push origin v1.0.1) to build CTRL-Setup.exe on Windows
+# and publish it as a GitHub release. The website's download button always points at the latest one.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # The node.exe (and its LICENSE) from this step is the one bundled in the setup
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Build CTRL-Setup.exe
+        shell: pwsh
+        run: ./windows/build.ps1 -Version $env:GITHUB_REF_NAME
+
+      - name: Publish the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $hash = ((Get-Content windows/dist/CTRL-Setup.exe.sha256 -Raw) -split '\s+')[0]
+          $notes = @(
+            "Download **CTRL-Setup.exe** below for Windows 10 and 11, then follow the [setup guide](https://heyjeay.github.io/ctrl-public/setup).",
+            '',
+            'CTRL is not code-signed yet, so Windows SmartScreen may say "Windows protected your PC". Choose **More info**, then **Run anyway**.',
+            '',
+            "SHA-256 of CTRL-Setup.exe: ``$hash``"
+          ) -join "`n"
+          Set-Content -Path release-notes.md -Value $notes -Encoding utf8
+          $files = 'windows/dist/CTRL-Setup.exe', 'windows/dist/CTRL-Setup.exe.sha256'
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag @files --clobber
+            gh release edit $tag --notes-file release-notes.md
+          } else {
+            gh release create $tag @files --title "CTRL $tag" --notes-file release-notes.md
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
