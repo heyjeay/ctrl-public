@@ -6,7 +6,10 @@ import { createApp } from 'vue';
 
 import App from './App.vue';
 import { rise } from './lib/rise';
+import { applyTheme, pickTheme } from './lib/theme';
 import { router } from './router';
 import './style.css';
+
+applyTheme(pickTheme()); // a different accent colour on every visit, set before anything is drawn
 
 createApp(App).directive('rise', rise).use(router).mount('#app');

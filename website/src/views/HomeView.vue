@@ -33,8 +33,8 @@ const smallThings = [
   { title: 'Gone in one click', text: 'Uninstall from Settings › Apps and everything CTRL added goes with it.' },
 ];
 
-// The headline rises word by word, like the reference effect: 120 ms, then 55 ms per word.
-const headline = 'Control your PC from your phone.'.split(' ').map((word, i) => ({ word, delay: `${120 + i * 55}ms` }));
+// The headline rises word by word: 120 ms, then 90 ms per word.
+const headline = 'Take CTRL.'.split(' ').map((word, i) => ({ word, delay: `${120 + i * 90}ms` }));
 
 const included = [
   'Windows 10 and 11',
@@ -52,14 +52,13 @@ const included = [
       <div class="sky" aria-hidden="true"><DitherSky /></div>
       <div class="wrap hero-copy">
         <div class="enter" style="--d: 60ms"><VersionPill /></div>
-        <h1 class="display mx-auto mt-6 max-w-[15ch]">
+        <h1 class="display hero-title mx-auto mt-6" aria-label="Take CTRL: control your PC from your phone">
           <template v-for="(item, i) in headline" :key="i">
-            <span class="mask"><span class="word" :style="{ '--d': item.delay }">{{ item.word }}</span></span>{{ i < headline.length - 1 ? ' ' : '' }}
+            <span class="mask" aria-hidden="true"><span class="word" :style="{ '--d': item.delay }">{{ item.word }}</span></span>{{ i < headline.length - 1 ? ' ' : '' }}
           </template>
         </h1>
-        <p class="lead enter mx-auto mt-6 max-w-[640px] text-white/95" style="--d: 520ms">
-          A trackpad, a keyboard, media keys, volume, power and a live view of the screen, on the phone in your
-          hand. It all stays on your own Wi-Fi.
+        <p class="lead enter mx-auto mt-6 max-w-[560px] text-white/95" style="--d: 520ms">
+          Pause the movie, crank the volume, put your PC to sleep. All from your phone, without leaving the couch.
         </p>
         <div class="enter mt-9 flex flex-wrap justify-center gap-3" style="--d: 520ms">
           <DownloadButton tone="white" />
@@ -286,6 +285,13 @@ const included = [
 .hero-copy {
   color: #fff;
   text-align: center;
+}
+
+/* Two words, so they can be really big */
+.hero-title {
+  font-size: clamp(4rem, 13vw, 9rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
 }
 
 /* As the page scrolls, the scene grows to full size and lifts a little (scroll-driven, where supported). */

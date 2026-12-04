@@ -71,7 +71,7 @@ defineProps({
 .demo {
   padding: 2.5rem 1rem;
   background:
-    radial-gradient(70% 60% at 50% 100%, rgb(70 89 255 / 0.28), transparent 70%),
+    radial-gradient(70% 60% at 50% 100%, color-mix(in srgb, var(--color-sky) 28%, transparent), transparent 70%),
     var(--color-surface);
 }
 

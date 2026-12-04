@@ -1,6 +1,9 @@
 // Ordered (Bayer) dithering for the site's pixel art: the sky behind the hero, the feature icons and the
 // footer wordmark. Everything is drawn on small canvases scaled up with crisp pixels. The objects and the
 // wordmark are drawn once; the sky's clouds drift, re-dithering only the band where they are.
+// Colours come from this visit's theme (lib/theme.js).
+
+import { palettes } from './theme';
 
 // 8×8 Bayer matrix: the threshold pattern that turns smooth shades into evenly spread pixels.
 const BAYER = [
@@ -9,11 +12,6 @@ const BAYER = [
   61, 29, 53, 21,
 ];
 const threshold = (x, y) => (BAYER[(y & 7) * 8 + (x & 7)] + 0.5) / 64;
-
-// Sky (top) to page background (bottom)
-export const SKY_PALETTE = ['#4659ff', '#2f40d4', '#151c5c', '#0a0a0b'];
-// Shadow to highlight, for the objects
-const ART_PALETTE = ['#0a0f33', '#1a28a3', '#3248f0', '#6c7dff', '#c4cbff'];
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
@@ -93,7 +91,7 @@ const THRESHOLDS = Float32Array.from(BAYER, (b) => (b + 0.5) / 64);
  */
 export function createSky(canvas, { start = 0.5, end = 0.96, seed = 11 } = {}) {
   const ctx = canvas.getContext('2d');
-  const palette = Uint32Array.from(SKY_PALETTE, packed);
+  const palette = Uint32Array.from(palettes().sky, packed);
   const levels = palette.length - 1;
   const background = palette[levels];
   const reach = 0.36; // how far the clouds push the edge up or down, as a share of the break-up's height
@@ -374,7 +372,7 @@ export async function paintArt(canvas, name, { size = 144, label = '' } = {}) {
   const out = canvas.getContext('2d');
   const image = out.createImageData(size, size);
   const data = image.data;
-  const palette = ART_PALETTE.map(rgb);
+  const palette = palettes().art.map(rgb);
   const levels = palette.length - 1;
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
@@ -427,7 +425,7 @@ export async function paintWordmark(canvas, text, cssWidth, { cell = 7, seed = 5
   canvas.height = Math.round(rows * cell * dpr);
   const ctx = canvas.getContext('2d');
   ctx.scale(dpr, dpr);
-  const palette = ['#151c5c', '#2f40d4', '#4659ff', '#8d9bff'];
+  const palette = palettes().wordmark;
   const levels = palette.length - 1;
   const radius = cell * 0.4;
   for (let y = 0; y < rows; y++) {

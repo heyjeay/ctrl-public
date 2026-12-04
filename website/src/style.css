@@ -15,9 +15,10 @@
   --color-ink-3: #808288;
   --color-hair: rgb(237 237 239 / 0.08);
   --color-hair-2: rgb(237 237 239 / 0.16);
+  /* The accent: lib/theme.js sets --color-sky for each visit, and the others follow it */
   --color-sky: #4659ff;
-  --color-blue: #3a50ff;
-  --color-blue-hover: #2c42ec;
+  --color-blue: color-mix(in srgb, var(--color-sky) 92%, black);
+  --color-blue-hover: color-mix(in srgb, var(--color-sky) 80%, black);
   --color-ok: #7ee0a1;
 }
 
@@ -39,7 +40,7 @@
   }
 
   ::selection {
-    background: rgb(70 89 255 / 0.5);
+    background: color-mix(in srgb, var(--color-sky) 50%, transparent);
     color: #fff;
   }
 
@@ -182,7 +183,7 @@
   }
 
   .btn-sky:hover {
-    background: #5567ff;
+    background: color-mix(in srgb, var(--color-sky) 88%, white);
   }
 
   .btn-blue {
