@@ -1,14 +1,14 @@
 <script setup>
-import PcWindow from '@/components/mock/PcWindow.vue';
+import IpadScreen from '@/components/mock/IpadScreen.vue';
 import PhoneFrame from '@/components/mock/PhoneFrame.vue';
 import RemoteScreen from '@/components/mock/RemoteScreen.vue';
 </script>
 
 <template>
   <div class="scene">
-    <PcWindow />
+    <IpadScreen />
     <div class="scene-phone">
-      <PhoneFrame tab="remote" title="Remote" label="The CTRL app on a phone, connected to the PC, with media, volume and power controls">
+      <PhoneFrame tab="remote" title="Remote" label="The CTRL app on an iPhone, connected to the PC, with media, volume and power controls">
         <RemoteScreen />
       </PhoneFrame>
     </div>
@@ -21,7 +21,7 @@ import RemoteScreen from '@/components/mock/RemoteScreen.vue';
   max-width: 1060px;
   margin-inline: auto;
   padding-right: 28%;
-  padding-bottom: 112px; /* room for the phone, which hangs below the window on small screens */
+  padding-bottom: 112px; /* room for the phone, which hangs below the iPad on small screens */
 }
 
 @media (min-width: 600px) {
@@ -47,7 +47,7 @@ import RemoteScreen from '@/components/mock/RemoteScreen.vue';
 
 @media (max-width: 599px) {
   .scene-phone {
-    top: 40px; /* × zoom: about 15 px below the window's top */
+    top: 40px; /* × zoom: about 15 px below the iPad's top */
     bottom: auto;
     zoom: 0.38;
   }
