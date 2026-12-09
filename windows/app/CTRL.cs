@@ -346,7 +346,8 @@ static class Setup
 {
     const string MutexName = @"Local\CTRL-Setup";
 
-    // Replaced on every install. agent\config.json (the pairing with the phone) and the logs stay.
+    // Replaced on every install. agent\config.json (the pairing with the phone), agent\pins.json (the
+    // pinned apps) and the logs stay.
     static readonly string[] ProgramFolders = { "node", @"agent\src", @"agent\native", @"agent\assets", @"agent\node_modules" };
 
     public static int Run(bool quiet)

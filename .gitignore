@@ -7,6 +7,8 @@ windows/dist/
 
 # Made at runtime by the agent: config.json holds this PC's pairing key, never commit it
 windows/agent/config.json
+windows/agent/pins.json
+windows/agent/pins.json.tmp
 windows/agent/native/bin/
 windows/agent/assets/ctrl.ico
 

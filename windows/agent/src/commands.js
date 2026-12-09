@@ -2,6 +2,7 @@
 // validates again on its side.
 
 import { log } from './log.js';
+import { getPins, MAX_PIN_ID, setPinned } from './pins.js';
 
 const MODIFIERS = new Set(['ctrl', 'alt', 'shift', 'win']);
 const BUTTONS = new Set(['left', 'right', 'middle']);
@@ -17,6 +18,29 @@ const MEDIA_KEYS = new Set([
 ]);
 const KEY_NAME = /^[a-z][a-z0-9_]{1,23}$/;
 const MAX_TEXT = 2000;
+/** The Start menu list is read again after this long (or when the phone pulls to refresh). */
+const APPS_TTL_MS = 60_000;
+const APPS_TIMEOUT_MS = 20_000;
+/** Icons per apps.icons request: about 24 × 6 KB of PNG. */
+const MAX_ICONS = 24;
+
+/** The last Start menu list, and the icons fetched for its apps (bounded by the list itself). */
+let apps = null; // { at, list, ids: Set<string> }
+const appIcons = new Map();
+
+async function loadApps(ctx, refresh = false) {
+  if (!refresh && apps && Date.now() - apps.at < APPS_TTL_MS) return apps;
+  const list = await ctx.helper.request('apps.list', [], APPS_TIMEOUT_MS);
+  const ids = new Set(list.map((a) => a.id));
+  for (const id of appIcons.keys()) if (!ids.has(id)) appIcons.delete(id);
+  apps = { at: Date.now(), list, ids };
+  return apps;
+}
+
+function appId(value, known) {
+  if (typeof value !== 'string' || !known.ids.has(value)) fail('unknown app');
+  return value;
+}
 
 class CommandError extends Error {}
 
@@ -114,6 +138,53 @@ export const commands = {
 
   'mouse.scroll': ({ dx = 0, dy = 0 }, ctx, meta) =>
     input(ctx, meta, 'mouse.scroll', [Math.round(number(dy, -2400, 2400, 'dy')), Math.round(number(dx, -2400, 2400, 'dx'))]),
+
+  // ----- apps (the Start menu)
+  'apps.list': async ({ refresh = false } = {}, ctx) => (await loadApps(ctx, Boolean(refresh))).list,
+
+  'apps.icons': async ({ ids } = {}, ctx) => {
+    if (!Array.isArray(ids) || ids.length > MAX_ICONS) fail(`ids must be a list of up to ${MAX_ICONS} apps`);
+    const known = await loadApps(ctx);
+    const wanted = [...new Set(ids)].filter((id) => typeof id === 'string' && known.ids.has(id));
+    const missing = wanted.filter((id) => !appIcons.has(id));
+    if (missing.length) {
+      const fetched = await ctx.helper.request('apps.icons', missing, APPS_TIMEOUT_MS);
+      // An app without an icon is remembered as such, so it isn't asked for again.
+      for (const id of missing) appIcons.set(id, fetched[id] ?? null);
+    }
+    const icons = {};
+    for (const id of wanted) if (appIcons.get(id)) icons[id] = appIcons.get(id);
+    return { icons };
+  },
+
+  'apps.launch': async ({ id } = {}, ctx, meta) => {
+    const known = await loadApps(ctx);
+    const app = appId(id, known);
+    log.info(`${meta.session.address} -> apps.launch ${known.list.find((a) => a.id === app)?.name ?? app}${ctx.config.dryRun ? ' (dry run)' : ''}`);
+    try {
+      await ctx.helper.request('apps.launch', [app], APPS_TIMEOUT_MS);
+    } catch (err) {
+      if (err.message !== 'unknown app') throw err;
+      // The helper restarted and forgot the list: read it again and retry once.
+      await loadApps(ctx, true);
+      await ctx.helper.request('apps.launch', [appId(app, apps)], APPS_TIMEOUT_MS);
+    }
+    return null;
+  },
+
+  // Pins live on the PC, so every phone and tablet shows the same ones.
+  'apps.pins': () => ({ ids: getPins() }),
+
+  'apps.pin': async ({ id, pinned } = {}, ctx) => {
+    if (typeof id !== 'string' || id.length === 0 || id.length > MAX_PIN_ID) fail('unknown app');
+    // Only an app on this PC can be pinned; unpinning works even after it was uninstalled.
+    if (pinned) appId(id, await loadApps(ctx));
+    const ids = setPinned(id, Boolean(pinned));
+    if (!ids) return { ids: getPins() };
+    // Every connected phone and tablet shows the change, the one that made it included.
+    for (const session of ctx.sessions) session.sendEvent('apps.pins', { ids });
+    return { ids };
+  },
 
   // ----- screen
   'screen.start': ({ monitor, preset, region } = {}, ctx, meta) => ctx.screen.start(meta.session, { monitor, preset, region }),
